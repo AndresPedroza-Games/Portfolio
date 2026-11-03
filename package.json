@@ -1,0 +1,14 @@
+{
+  "name": "andres-pedroza-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/sync-root.mjs",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "^7.4.5"
+  }
+}

@@ -1,0 +1,84 @@
+---
+const principles = [
+  'Prototype early, tune often.',
+  'Keep systems readable.',
+  'Details are the design.',
+];
+---
+
+<section class="section about" id="about">
+  <div class="site-container about__grid">
+    <aside class="about__aside" data-reveal>
+      <div class="profile-card">
+        <div class="profile-card__header">
+          <span>Player profile</span>
+          <span>No. 001</span>
+        </div>
+
+        <div class="profile-card__avatar" aria-hidden="true">
+          <span class="avatar-ring avatar-ring--outer"></span>
+          <span class="avatar-ring avatar-ring--inner"></span>
+          <span class="avatar-cross avatar-cross--top"></span>
+          <span class="avatar-cross avatar-cross--bottom"></span>
+          <span class="avatar-initials">AP</span>
+        </div>
+
+        <div class="profile-card__name">
+          <strong>Andres Pedroza</strong>
+          <span>Game Programmer</span>
+        </div>
+
+        <dl class="profile-card__stats">
+          <div>
+            <dt>Focus</dt>
+            <dd>Gameplay &amp; tools</dd>
+          </div>
+          <div>
+            <dt>Engines</dt>
+            <dd>Unity · Unreal · Godot</dd>
+          </div>
+          <div>
+            <dt>Origin</dt>
+            <dd>Curious tinkerer</dd>
+          </div>
+        </dl>
+
+        <div class="profile-card__footer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span
+          ><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="about__copy" data-reveal>
+      <p class="eyebrow">03 / About me</p>
+      <h2>A programmer with a <span class="accent">player's mindset.</span></h2>
+
+      <div class="about__text">
+        <p>
+          I'm Andres Pedroza, a game programmer who likes the space where technical systems meet
+          player instinct. I build the parts you notice through the controller, not the code.
+        </p>
+        <p>
+          My path into games started with curiosity: opening editors, taking prototypes apart and
+          rebuilding them until the movement clicked. That habit became a craft. I learned to think
+          in systems, prototype quickly and tune by feel.
+        </p>
+        <p>
+          Today I focus on gameplay, tools and the small moments that make a world feel real — the
+          weight of a jump, the timing of a hit, the half-second that makes a mechanic satisfying.
+        </p>
+      </div>
+
+      <blockquote>
+        <p>“A good mechanic is easy to explain. A great one is hard to put down.”</p>
+      </blockquote>
+
+      <ul class="principles" aria-label="How I work">
+        {principles.map((principle) => (
+          <li>{principle}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

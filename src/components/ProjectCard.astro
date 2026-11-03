@@ -1,0 +1,45 @@
+---
+import ProjectArt from './ProjectArt.astro';
+
+interface Project {
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+  tags: string[];
+  size: 'featured' | 'wide' | 'standard';
+  art: 'neon' | 'paper' | 'signal' | 'tactics' | 'mecha' | 'lumen';
+  featured?: boolean;
+}
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<article
+  class:list={['project', `project--${project.size}`, `project--${project.art}`]}
+  data-reveal
+  style={`--delay: ${index * 70}ms`}
+>
+  <div class="project__art">
+    <ProjectArt variant={project.art} />
+    <div class="project__topline">
+      <span class:list={['project__badge', { 'project__badge--featured': project.featured }]}>
+        {project.featured ? '★ Featured project' : project.category}
+      </span>
+      <span class="project__year">{project.year}</span>
+    </div>
+  </div>
+
+  <div class="project__body">
+    <h3>{project.title}</h3>
+    <p class="project__description">{project.description}</p>
+    <ul class="tag-list" aria-label={`Technologies used in ${project.title}`}>
+      {project.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+</article>

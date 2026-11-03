@@ -1,0 +1,83 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+const projects = [
+  {
+    title: 'Neon Drift',
+    category: 'Arcade racing',
+    year: '2026',
+    description:
+      'A high-speed arcade racer built around momentum, tight corners and a handling model that rewards commitment.',
+    tags: ['Unity', 'C#', 'Vehicle feel'],
+    size: 'featured',
+    art: 'neon',
+    featured: true,
+  },
+  {
+    title: 'Paper Kingdoms',
+    category: 'Cozy strategy',
+    year: '2025',
+    description: 'A compact turn-based strategy game about rebuilding a paper world, one decision at a time.',
+    tags: ['Godot 4', 'GDScript'],
+    size: 'wide',
+    art: 'paper',
+  },
+  {
+    title: 'Dead Signal',
+    category: 'Horror prototype',
+    year: '2025',
+    description: 'A short first-person horror prototype where sound, light and a persistent AI do the storytelling.',
+    tags: ['Unreal 5', 'C++', 'AI'],
+    size: 'wide',
+    art: 'signal',
+  },
+  {
+    title: 'Tiny Tactics',
+    category: 'Tactical puzzle',
+    year: '2024',
+    description: 'Small maps, big decisions. A turn-based puzzle game built around clean, readable systems.',
+    tags: ['Unity', 'C#'],
+    size: 'standard',
+    art: 'tactics',
+  },
+  {
+    title: 'Mecha Yard',
+    category: 'Sandbox',
+    year: '2024',
+    description: 'A modular vehicle sandbox focused on expressive building, physics and satisfying feedback.',
+    tags: ['Unity', 'C#', 'Physics'],
+    size: 'standard',
+    art: 'mecha',
+  },
+  {
+    title: 'Lumen',
+    category: 'Atmospheric puzzle',
+    year: '2023',
+    description: 'A quiet puzzle game about bending light, where shaders and level design carry the mood.',
+    tags: ['Unreal 5', 'HLSL'],
+    size: 'standard',
+    art: 'lumen',
+  },
+] as const;
+---
+
+<section class="section projects" id="projects">
+  <div class="site-container">
+    <header class="section-heading" data-reveal>
+      <p class="eyebrow">01 / Selected work</p>
+      <div class="section-heading__row">
+        <h2>Built to be <span class="accent">played.</span></h2>
+        <p>
+          A small collection of games, prototypes and systems. Each one taught me something new about
+          making play feel effortless.
+        </p>
+      </div>
+    </header>
+
+    <div class="bento-grid">
+      {projects.map((project, index) => (
+        <ProjectCard project={project} index={index} />
+      ))}
+    </div>
+  </div>
+</section>

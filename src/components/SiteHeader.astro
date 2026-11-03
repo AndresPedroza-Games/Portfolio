@@ -1,0 +1,50 @@
+---
+const navItems = [
+  { label: 'Home', href: '#home' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'About Me', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="#home" aria-label="Andres Pedroza — Home">
+      <span class="brand__mark" aria-hidden="true">AP</span>
+      <span class="brand__text">
+        <strong>Andres Pedroza</strong>
+        <small>Game Programmer</small>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open navigation"
+      data-nav-toggle
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav>
+      <ul>
+        {navItems.map((item, index) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['site-nav__link', { 'is-active': index === 0 }]}
+              data-nav-link
+              {...(index === 0 ? { 'aria-current': 'location' } : {})}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

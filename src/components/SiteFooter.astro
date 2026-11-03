@@ -1,0 +1,66 @@
+---
+const footerNav = [
+  { label: 'Home', href: '#home' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'About Me', href: '#about' },
+];
+---
+
+<footer class="site-footer" id="contact">
+  <div class="site-container">
+    <div class="contact-card" data-reveal>
+      <div class="contact-card__top">
+        <p class="eyebrow">04 / Contact</p>
+        <span class="availability"><i aria-hidden="true"></i> Open to opportunities</span>
+      </div>
+
+      <div class="contact-card__grid">
+        <h2>Let's make something<br /><span>worth playing.</span></h2>
+        <div class="contact-card__action">
+          <p>Have a project, a role or a wild idea? My inbox is open.</p>
+          <a class="email-link" href="mailto:hello@andrespedroza.com">
+            hello@andrespedroza.com
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 18 18 6M8 6h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#home" aria-label="Andres Pedroza — Home">
+          <span class="brand__mark" aria-hidden="true">AP</span>
+          <span class="brand__text">
+            <strong>Andres Pedroza</strong>
+            <small>Game Programmer</small>
+          </span>
+        </a>
+        <p>Building gameplay, tools and the details that make games feel good.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h3>Contact</h3>
+          <a href="mailto:hello@andrespedroza.com">Email</a>
+          <a href="https://github.com/andrespedroza" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/andrespedroza" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://andrespedroza.itch.io" target="_blank" rel="noreferrer">itch.io</a>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          {footerNav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Andres Pedroza. All rights reserved.</p>
+      <p>Built with Astro, HTML, CSS &amp; JavaScript.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
