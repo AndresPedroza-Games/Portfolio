@@ -1,66 +1,67 @@
 ---
 const footerNav = [
   { label: 'Home', href: '#home' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Games', href: '#projects' },
+  { label: 'Gameplay', href: '#gameplay' },
   { label: 'Skills', href: '#skills' },
-  { label: 'About Me', href: '#about' },
+  { label: 'Profile', href: '#about' },
 ];
 ---
 
 <footer class="site-footer" id="contact">
   <div class="site-container">
-    <div class="contact-card" data-reveal>
-      <div class="contact-card__top">
-        <p class="eyebrow">04 / Contact</p>
-        <span class="availability"><i aria-hidden="true"></i> Open to opportunities</span>
+    <div class="contact-banner" data-reveal>
+      <div class="contact-banner__meta">
+        <span class="section-kicker">DIRECT CHANNEL // CONTACT</span>
+        <span class="contact-banner__availability">
+          <i aria-hidden="true"></i> Available for Game Developer Roles
+        </span>
       </div>
 
-      <div class="contact-card__grid">
-        <h2>Let's make something<br /><span>worth playing.</span></h2>
-        <div class="contact-card__action">
-          <p>Have a project, a role or a wild idea? My inbox is open.</p>
-          <a class="email-link" href="mailto:hello@andrespedroza.com">
-            hello@andrespedroza.com
+      <div class="contact-banner__grid">
+        <div>
+          <h2 class="contact-banner__title">LET’S BUILD SOMETHING WORTH PLAYING.</h2>
+          <p class="contact-banner__sub">
+            Hiring for a game developer, gameplay programmer, or systems engineer? Send a note directly—I’m always
+            happy to talk shop, share code samples, or walk through a build.
+          </p>
+        </div>
+
+        <div class="contact-banner__cta">
+          <a class="contact-email" href="mailto:hello@andrespedroza.com" translate="no">
+            <span>hello@andrespedroza.com</span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 18 18 6M8 6h10v10" />
+              <path d="M7 17L17 7M9 7h8v8" />
             </svg>
           </a>
+          <div class="contact-socials">
+            <a href="https://github.com/AndresPedroza-Games" target="_blank" rel="noreferrer" translate="no">GitHub</a>
+            <a href="https://www.linkedin.com/in/andrespedroza" target="_blank" rel="noreferrer" translate="no">LinkedIn</a>
+            <a href="https://andrespedroza.itch.io" target="_blank" rel="noreferrer" translate="no">itch.io</a>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="footer-main">
-      <div class="footer-brand">
-        <a class="brand brand--footer" href="#home" aria-label="Andres Pedroza — Home">
-          <span class="brand__mark" aria-hidden="true">AP</span>
+    <div class="footer-bar">
+      <div class="footer-bar__brand">
+        <a class="brand" href="#home" aria-label="Andres Pedroza — Home">
+          <span class="brand__mark" aria-hidden="true" translate="no">AP</span>
           <span class="brand__text">
-            <strong>Andres Pedroza</strong>
-            <small>Game Programmer</small>
+            <strong translate="no">Andres Pedroza</strong>
+            <small>Game Developer</small>
           </span>
         </a>
-        <p>Building gameplay, tools and the details that make games feel good.</p>
       </div>
 
-      <div class="footer-links">
-        <div>
-          <h3>Contact</h3>
-          <a href="mailto:hello@andrespedroza.com">Email</a>
-          <a href="https://github.com/andrespedroza" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/andrespedroza" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://andrespedroza.itch.io" target="_blank" rel="noreferrer">itch.io</a>
-        </div>
+      <nav class="footer-bar__nav" aria-label="Footer navigation">
+        {footerNav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
 
-        <div>
-          <h3>Explore</h3>
-          {footerNav.map((item) => <a href={item.href}>{item.label}</a>)}
-        </div>
+      <div class="footer-bar__copy">
+        <p>© <span data-year>2026</span> <span translate="no">Andres Pedroza</span>.</p>
+        <a href="#home" class="back-top">Back to top ↑</a>
       </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© <span data-year>2026</span> Andres Pedroza. All rights reserved.</p>
-      <p>Built with Astro, HTML, CSS &amp; JavaScript.</p>
-      <a href="#home">Back to top ↑</a>
     </div>
   </div>
 </footer>

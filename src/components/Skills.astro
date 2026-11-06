@@ -1,108 +1,45 @@
 ---
-const skills = [
+const skillGroups = [
   {
     index: '01',
-    title: 'Gameplay programming',
-    description:
-      'Movement, combat, cameras and the tiny feedback loops that make a controller feel like an extension of your hands.',
-    tags: ['C++', 'C#', 'GDScript', 'Game feel'],
-    icon: 'code',
-    accent: true,
+    category: 'Programming Languages',
+    items: ['C++', 'C#', 'GDScript', 'HLSL'],
   },
   {
     index: '02',
-    title: 'Engines & tools',
-    description:
-      'Comfortable moving between engines, extending editors and building the pipeline a small team actually needs.',
-    tags: ['Unity', 'Unreal Engine 5', 'Godot 4', 'Editor tooling'],
-    icon: 'cube',
+    category: 'Game Engines',
+    items: ['Unreal Engine 5', 'Unity', 'Godot 4'],
   },
   {
     index: '03',
-    title: 'Systems & architecture',
-    description:
-      'Readable, testable systems for AI, saving, UI and everything else that keeps a game running behind the scenes.',
-    tags: ['AI', 'Physics', 'UI', 'Optimization'],
-    icon: 'nodes',
-  },
-  {
-    index: '04',
-    title: 'Prototyping & polish',
-    description:
-      'From a rough idea to a playable build, fast. Then the slow, careful tuning that makes it click.',
-    tags: ['Prototyping', 'Playtesting', 'Debugging', 'Shaders'],
-    icon: 'spark',
+    category: 'Frameworks & Tools',
+    items: ['.NET', 'Unreal GAS', 'FMOD', 'Git / Perforce'],
   },
 ];
-
-const toolbox = ['HLSL', 'Git', 'Perforce', 'FMOD', 'Blender', 'Figma', 'Jira', 'RenderDoc'];
 ---
 
-<section class="section skills" id="skills">
+<section class="section skills-section" id="skills" aria-labelledby="skills-heading">
   <div class="site-container">
-    <header class="section-heading" data-reveal>
-      <p class="eyebrow">02 / Skills</p>
-      <div class="section-heading__row">
-        <h2>The toolkit behind<br />the <span class="accent">worlds.</span></h2>
-        <p>
-          I care about the full path from idea to build: clean code, practical tools and the polish
-          that players feel before they can explain it.
-        </p>
-      </div>
+    <header class="skills-minimal-header" data-reveal>
+      <p class="section-kicker">SKILLS &amp; STACK</p>
+      <h2 class="section-title" id="skills-heading">CORE TOOLKIT.</h2>
     </header>
 
-    <div class="skills-grid">
-      {skills.map((skill, index) => (
-        <article
-          class:list={['skill-card', { 'skill-card--accent': skill.accent }]}
-          data-reveal
-          style={`--delay: ${index * 70}ms`}
-        >
-          <div class="skill-card__top">
-            <span class="skill-card__icon" aria-hidden="true">
-              {skill.icon === 'code' && (
-                <svg viewBox="0 0 24 24">
-                  <path d="M8 5 3 10l5 5M16 5l5 5-5 5M14 3l-4 18" />
-                </svg>
-              )}
-              {skill.icon === 'cube' && (
-                <svg viewBox="0 0 24 24">
-                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
-                  <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
-                </svg>
-              )}
-              {skill.icon === 'nodes' && (
-                <svg viewBox="0 0 24 24">
-                  <circle cx="5" cy="6" r="2.5" />
-                  <circle cx="19" cy="7" r="2.5" />
-                  <circle cx="12" cy="19" r="2.5" />
-                  <path d="m7.4 6.6 9.2.2M6.3 8.3l4.2 8.3M17.7 9.3l-4.1 7.3" />
-                </svg>
-              )}
-              {skill.icon === 'spark' && (
-                <svg viewBox="0 0 24 24">
-                  <path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" />
-                  <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
-                </svg>
-              )}
-            </span>
-            <span class="skill-card__index" aria-hidden="true">{skill.index}</span>
+    <div class="skills-minimal-grid">
+      {skillGroups.map((group) => (
+        <div class="skills-minimal-col" data-reveal>
+          <div class="skills-minimal-col__head">
+            <span class="skills-minimal-col__index" translate="no">{group.index}</span>
+            <h3 class="skills-minimal-col__title">{group.category}</h3>
           </div>
 
-          <h3>{skill.title}</h3>
-          <p>{skill.description}</p>
-          <ul class="tag-list" aria-label={`${skill.title} skills`}>
-            {skill.tags.map((tag) => <li>{tag}</li>)}
+          <ul class="skills-minimal-col__list" aria-label={group.category}>
+            {group.items.map((item) => (
+              <li translate="no">{item}</li>
+            ))}
           </ul>
-        </article>
+        </div>
       ))}
-    </div>
-
-    <div class="toolbox" data-reveal>
-      <p class="toolbox__label">Also in the toolbox</p>
-      <ul>
-        {toolbox.map((tool) => <li>{tool}</li>)}
-      </ul>
     </div>
   </div>
 </section>

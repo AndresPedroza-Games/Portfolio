@@ -2,12 +2,15 @@
 import ProjectArt from './ProjectArt.astro';
 
 interface Project {
+  id: string;
+  index: string;
   title: string;
   category: string;
   year: string;
+  role: string;
+  architecture: string;
   description: string;
-  tags: string[];
-  size: 'featured' | 'wide' | 'standard';
+  tags: readonly string[];
   art: 'neon' | 'paper' | 'signal' | 'tactics' | 'mecha' | 'lumen';
   featured?: boolean;
 }
@@ -15,31 +18,75 @@ interface Project {
 interface Props {
   project: Project;
   index: number;
+  total: number;
 }
 
-const { project, index } = Astro.props;
+const { project, index, total } = Astro.props;
 ---
 
 <article
-  class:list={['project', `project--${project.size}`, `project--${project.art}`]}
-  data-reveal
-  style={`--delay: ${index * 70}ms`}
+  id={`slide-${project.id}`}
+  role="tabpanel"
+  aria-labelledby={`tab-${project.id}`}
+  aria-roledescription="slide"
+  aria-label={`${index + 1} of ${total}: ${project.title}`}
+  class:list={[
+    'spotlight-slide',
+    `spotlight-slide--${project.art}`,
+    { 'is-active': index === 0 },
+  ]}
+  data-carousel-slide={index}
+  data-project-title={project.title}
 >
-  <div class="project__art">
-    <ProjectArt variant={project.art} />
-    <div class="project__topline">
-      <span class:list={['project__badge', { 'project__badge--featured': project.featured }]}>
-        {project.featured ? '★ Featured project' : project.category}
-      </span>
-      <span class="project__year">{project.year}</span>
-    </div>
-  </div>
+  <div class="spotlight-slide__frame">
+    <div class="spotlight-slide__media">
+      <ProjectArt variant={project.art} />
+      <div class="spotlight-slide__vignette" aria-hidden="true"></div>
 
-  <div class="project__body">
-    <h3>{project.title}</h3>
-    <p class="project__description">{project.description}</p>
-    <ul class="tag-list" aria-label={`Technologies used in ${project.title}`}>
-      {project.tags.map((tag) => <li>{tag}</li>)}
-    </ul>
+      <div class="spotlight-slide__hud">
+        <span class="spotlight-slide__index" translate="no">
+          FILE // {project.index}
+        </span>
+        <div class="spotlight-slide__badges">
+          {project.featured && (
+            <span class="spotlight-slide__badge spotlight-slide__badge--signal">
+              SPOTLIGHT BUILD
+            </span>
+          )}
+          <span class="spotlight-slide__badge" translate="no">{project.year}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spotlight-slide__content">
+      <div class="spotlight-slide__meta">
+        <span class="spotlight-slide__category">{project.category}</span>
+        <span class="spotlight-slide__role">{project.role}</span>
+      </div>
+
+      <h3 class="spotlight-slide__title">{project.title}</h3>
+
+      <p class="spotlight-slide__description">{project.description}</p>
+
+      <div class="spotlight-slide__arch">
+        <span class="spotlight-slide__arch-label">SYSTEM ARCHITECTURE</span>
+        <p>{project.architecture}</p>
+      </div>
+
+      <div class="spotlight-slide__bottom">
+        <ul class="tag-list" aria-label={`Technologies used in ${project.title}`}>
+          {project.tags.map((tag) => <li translate="no">{tag}</li>)}
+        </ul>
+
+        <button
+          type="button"
+          class="spotlight-slide__focus-btn"
+          data-carousel-select={index}
+          aria-label={`Center ${project.title} in spotlight`}
+        >
+          Focus Slide
+        </button>
+      </div>
+    </div>
   </div>
 </article>

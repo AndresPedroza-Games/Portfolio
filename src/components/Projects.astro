@@ -3,81 +3,185 @@ import ProjectCard from './ProjectCard.astro';
 
 const projects = [
   {
+    id: 'neon-drift',
+    index: '01',
     title: 'Neon Drift',
-    category: 'Arcade racing',
+    category: 'Arcade Racing · Vehicle Physics',
     year: '2026',
+    role: 'Lead Gameplay & Vehicle Systems',
+    architecture: 'Custom raycast suspension, slip-curve tire model & dynamic speed-FOV camera rig',
     description:
-      'A high-speed arcade racer built around momentum, tight corners and a handling model that rewards commitment.',
-    tags: ['Unity', 'C#', 'Vehicle feel'],
-    size: 'featured',
+      'High-speed arcade racer engineered around momentum conservation, surface grip transitions, and an input-buffered drift state machine that rewards corner commitment.',
+    tags: ['Unity', 'C#', 'Vehicle Physics', 'Camera Systems'],
     art: 'neon',
     featured: true,
   },
   {
-    title: 'Paper Kingdoms',
-    category: 'Cozy strategy',
+    id: 'dead-signal',
+    index: '02',
+    title: 'Dead Signal',
+    category: 'Atmospheric Horror · AI & Sensory Systems',
     year: '2025',
-    description: 'A compact turn-based strategy game about rebuilding a paper world, one decision at a time.',
-    tags: ['Godot 4', 'GDScript'],
-    size: 'wide',
+    role: 'AI & Gameplay Programmer',
+    architecture: 'Acoustic propagation grid, utility-driven stalker director & dynamic light occlusion',
+    description:
+      'First-person survival prototype where sound propagation, shadow density, and a persistent two-tier AI director drive tension without scripted jump scares.',
+    tags: ['Unreal Engine 5', 'C++', 'Perception AI', 'Audio Systems'],
+    art: 'signal',
+    featured: true,
+  },
+  {
+    id: 'paper-kingdoms',
+    index: '03',
+    title: 'Paper Kingdoms',
+    category: 'Turn-Based Strategy · Grid Architecture',
+    year: '2025',
+    role: 'Systems & Tools Programmer',
+    architecture: 'Command-pattern turn resolver, deterministic undo stack & custom tilemap inspector',
+    description:
+      'Tactile turn-based strategy game about rebuilding a folded world. Built on a deterministic command queue that supports instant rewind and rapid level authoring.',
+    tags: ['Godot 4', 'GDScript', 'Turn Architecture', 'Editor Tooling'],
     art: 'paper',
   },
   {
-    title: 'Dead Signal',
-    category: 'Horror prototype',
-    year: '2025',
-    description: 'A short first-person horror prototype where sound, light and a persistent AI do the storytelling.',
-    tags: ['Unreal 5', 'C++', 'AI'],
-    size: 'wide',
-    art: 'signal',
-  },
-  {
-    title: 'Tiny Tactics',
-    category: 'Tactical puzzle',
-    year: '2024',
-    description: 'Small maps, big decisions. A turn-based puzzle game built around clean, readable systems.',
-    tags: ['Unity', 'C#'],
-    size: 'standard',
-    art: 'tactics',
-  },
-  {
+    id: 'mecha-yard',
+    index: '04',
     title: 'Mecha Yard',
-    category: 'Sandbox',
+    category: 'Modular Sandbox · Constraint Physics',
     year: '2024',
-    description: 'A modular vehicle sandbox focused on expressive building, physics and satisfying feedback.',
-    tags: ['Unity', 'C#', 'Physics'],
-    size: 'standard',
+    role: 'Physics & Gameplay Programmer',
+    architecture: 'Graph-based rigidbody assembly, torque distribution solver & runtime joint stress',
+    description:
+      'Modular vehicle and walker sandbox focused on expressive mechanical construction, real-time center-of-mass recalculation, and physical part destruction.',
+    tags: ['Unity', 'C#', 'Physics Solver', 'Procedural Animation'],
     art: 'mecha',
   },
   {
+    id: 'tiny-tactics',
+    index: '05',
+    title: 'Tiny Tactics',
+    category: 'Tactical Puzzle · Pathfinding & UI',
+    year: '2024',
+    role: 'Gameplay Programmer',
+    architecture: 'A* threat-map overlay, telegraph preview pipeline & zero-allocation board state',
+    description:
+      'Compact tactical puzzle combat on tight 8×8 boards where every enemy intention is telegraphed cleanly and positioning chains create emergent combos.',
+    tags: ['Unity', 'C#', 'A* Pathfinding', 'Tactical UI'],
+    art: 'tactics',
+  },
+  {
+    id: 'lumen',
+    index: '06',
     title: 'Lumen',
-    category: 'Atmospheric puzzle',
+    category: 'Spatial Puzzle · Rendering & Shaders',
     year: '2023',
-    description: 'A quiet puzzle game about bending light, where shaders and level design carry the mood.',
-    tags: ['Unreal 5', 'HLSL'],
-    size: 'standard',
+    role: 'Graphics & Gameplay Programmer',
+    architecture: 'Recursive ray-beam reflection solver, custom HLSL light prisms & state triggers',
+    description:
+      'Quiet architectural puzzle game about refracting and splitting light beams across ancient chambers, coupling custom shader feedback directly to gameplay logic.',
+    tags: ['Unreal Engine 5', 'HLSL', 'C++', 'Shader Systems'],
     art: 'lumen',
   },
 ] as const;
 ---
 
-<section class="section projects" id="projects">
+<section
+  class="section projects"
+  id="projects"
+  aria-roledescription="carousel"
+  aria-label="Selected games and gameplay prototypes"
+  data-carousel-root
+>
   <div class="site-container">
-    <header class="section-heading" data-reveal>
-      <p class="eyebrow">01 / Selected work</p>
-      <div class="section-heading__row">
-        <h2>Built to be <span class="accent">played.</span></h2>
-        <p>
-          A small collection of games, prototypes and systems. Each one taught me something new about
-          making play feel effortless.
-        </p>
+    <header class="projects-header" data-reveal>
+      <div class="projects-header__intro">
+        <p class="section-kicker">SPOTLIGHT ARCHIVE // SELECTED GAMES</p>
+        <h2 class="section-title">BUILT TO BE PLAYED.</h2>
       </div>
+
+      <p class="projects-header__summary">
+        Playable prototypes, combat sandboxes, and vertical slices. Use the selector bar, arrow keys,
+        or drag the stage to inspect each project’s runtime systems.
+      </p>
     </header>
 
-    <div class="bento-grid">
+    <div class="carousel-toolbar" data-reveal>
+      <div class="carousel-tabs" role="tablist" aria-label="Choose project slide">
+        {projects.map((project, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${project.id}`}
+            aria-controls={`slide-${project.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            class:list={['carousel-tab', { 'is-active': index === 0 }]}
+            data-carousel-tab={index}
+          >
+            <span class="carousel-tab__index" translate="no">{project.index}</span>
+            <span class="carousel-tab__title">{project.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="carousel-controls">
+        <div class="carousel-counter" aria-hidden="true" translate="no">
+          <span data-carousel-current>01</span>
+          <span class="carousel-counter__sep">/</span>
+          <span>0{projects.length}</span>
+        </div>
+
+        <div class="carousel-buttons">
+          <button
+            type="button"
+            class="carousel-btn"
+            aria-label="Previous project"
+            data-carousel-prev
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="carousel-btn"
+            aria-label="Next project"
+            data-carousel-next
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-viewport-wrap">
+    <div
+      class="carousel-track"
+      data-carousel-track
+      tabindex="0"
+      aria-label="Projects spotlight track"
+    >
       {projects.map((project, index) => (
-        <ProjectCard project={project} index={index} />
+        <ProjectCard project={project} index={index} total={projects.length} />
       ))}
+    </div>
+  </div>
+
+  <div class="site-container">
+    <div class="carousel-footer">
+      <div class="carousel-progress" aria-hidden="true">
+        <div class="carousel-progress__bar" data-carousel-progress style="transform: scaleX(0.1667);"></div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-carousel-status>
+        Showing project 1 of {projects.length}: {projects[0].title}
+      </p>
+      <div class="carousel-hint" aria-hidden="true">
+        <span>Drag stage or press ← / → to navigate</span>
+        <span translate="no">SPOTLIGHT MODE // ACTIVE</span>
+      </div>
     </div>
   </div>
 </section>

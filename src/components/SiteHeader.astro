@@ -1,9 +1,10 @@
 ---
 const navItems = [
   { label: 'Home', href: '#home' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Games', href: '#projects' },
+  { label: 'Gameplay', href: '#gameplay' },
   { label: 'Skills', href: '#skills' },
-  { label: 'About Me', href: '#about' },
+  { label: 'Profile', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 ---
@@ -11,10 +12,10 @@ const navItems = [
 <header class="site-header" data-header>
   <div class="site-header__inner">
     <a class="brand" href="#home" aria-label="Andres Pedroza — Home">
-      <span class="brand__mark" aria-hidden="true">AP</span>
+      <span class="brand__mark" aria-hidden="true" translate="no">AP</span>
       <span class="brand__text">
-        <strong>Andres Pedroza</strong>
-        <small>Game Programmer</small>
+        <strong translate="no">Andres Pedroza</strong>
+        <small>Game Developer</small>
       </span>
     </a>
 
@@ -45,6 +46,7 @@ const navItems = [
           </li>
         ))}
       </ul>
+      <a class="header-cta" href="#contact">Available for roles</a>
     </nav>
   </div>
 </header>

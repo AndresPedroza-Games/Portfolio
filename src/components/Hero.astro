@@ -1,105 +1,50 @@
 ---
-const tickerItems = [
-  'Gameplay systems',
-  'Combat & AI',
-  'Game feel',
-  'Tools & pipeline',
-  'Prototyping',
-  'Performance',
-];
+/**
+ * Para usar tu propia imagen o video en el futuro:
+ * 1. Guarda el archivo en `public/assets/` (ej. `public/assets/mi-video.mp4` o `public/assets/mi-foto.webp`)
+ * 2. Cambia `type` a `'video'` o `'image'` y actualiza `src` abajo.
+ */
+const heroMedia = {
+  type: 'image' as 'image' | 'video',
+  src: './assets/hero-showcase.svg',
+  poster: './assets/hero-showcase.svg',
+};
 ---
 
-<section class="hero" id="home">
-  <div class="site-container hero__inner">
-    <div class="hero__copy" data-reveal>
-      <p class="eyebrow">
-        <span class="status-dot" aria-hidden="true"></span>
-        Gameplay programmer · Open to opportunities
-      </p>
-
-      <h1 class="hero__title">
-        Code that makes<br />
-        games feel <em>alive.</em>
-      </h1>
-
-      <p class="hero__lede">
-        I'm Andres Pedroza, a game programmer focused on gameplay, tools and the small details
-        that turn a prototype into something players remember.
-      </p>
-
-      <div class="hero__actions">
-        <a class="button button--primary" href="#projects">
-          Explore my work
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M4 10h12M11 5l5 5-5 5" />
-          </svg>
-        </a>
-        <a class="button button--ghost" href="#contact">Get in touch</a>
-      </div>
-
-      <dl class="hero__meta">
-        <div>
-          <dt>Focus</dt>
-          <dd>Gameplay &amp; tools</dd>
-        </div>
-        <div>
-          <dt>Core stack</dt>
-          <dd>C++ · C# · GDScript</dd>
-        </div>
-        <div>
-          <dt>Currently</dt>
-          <dd>Building &amp; learning</dd>
-        </div>
-      </dl>
+<section class="hero" id="home" data-hero-scroll aria-label="Introduction">
+  <div class="hero__sticky">
+    <div class="hero__media" data-hero-media aria-hidden="true">
+      {heroMedia.type === 'video' ? (
+        <video
+          class="hero__video"
+          src={heroMedia.src}
+          poster={heroMedia.poster}
+          autoplay
+          muted
+          loop
+          playsinline
+        ></video>
+      ) : (
+        <img
+          class="hero__image"
+          src={heroMedia.src}
+          alt=""
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          decoding="async"
+        />
+      )}
+      <div class="hero__vignette"></div>
     </div>
 
-    <div class="hero__visual" data-reveal>
-      <div class="code-window" aria-hidden="true">
-        <div class="code-window__bar">
-          <div class="window-dots" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <span class="code-window__file">PlayerMotor.cs</span>
-          <span class="code-window__status"><i aria-hidden="true"></i> compiled</span>
-        </div>
-
-        <div class="code-window__body">
-          <div class="code-line"><span class="line-number">01</span><span><span class="token-keyword">public class</span> <span class="token-type">PlayerMotor</span> : <span class="token-type">MonoBehaviour</span></span></div>
-          <div class="code-line"><span class="line-number">02</span><span>&#123;</span></div>
-          <div class="code-line"><span class="line-number">03</span><span>    <span class="token-keyword">private float</span> moveSpeed = <span class="token-number">8f</span>;</span></div>
-          <div class="code-line"><span class="line-number">04</span><span>    <span class="token-keyword">private float</span> gravity = <span class="token-number">-24f</span>;</span></div>
-          <div class="code-line"><span class="line-number">05</span><span></span></div>
-          <div class="code-line"><span class="line-number">06</span><span>    <span class="token-keyword">void</span> <span class="token-function">Update</span>()</span></div>
-          <div class="code-line"><span class="line-number">07</span><span>    &#123;</span></div>
-          <div class="code-line"><span class="line-number">08</span><span>        <span class="token-function">HandleInput</span>();</span></div>
-          <div class="code-line"><span class="line-number">09</span><span>        <span class="token-function">ApplyGravity</span>();</span></div>
-          <div class="code-line"><span class="line-number">10</span><span>        <span class="token-function">Move</span>();</span></div>
-          <div class="code-line"><span class="line-number">11</span><span>        <span class="token-function">FeelGood</span>(); <span class="token-comment">// the important part</span></span></div>
-          <div class="code-line"><span class="line-number">12</span><span>    &#125;</span></div>
-          <div class="code-line"><span class="line-number">13</span><span>&#125;</span></div>
-        </div>
-
-        <div class="code-window__footer">
-          <span>Gameplay / Player</span>
-          <span><i aria-hidden="true"></i> 60 fps</span>
-        </div>
-      </div>
-
-      <span class="hero__sticker" aria-hidden="true">feel is a feature</span>
-      <div class="hero__orbit" aria-hidden="true"></div>
+    <div class="hero__centerpiece" data-hero-text>
+      <h1 class="hero__name" translate="no">ANDRES PEDROZA</h1>
+      <p class="hero__role">GAME DEVELOPER</p>
     </div>
-  </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      {[...tickerItems, ...tickerItems].map((item) => (
-        <>
-          <span>{item}</span>
-          <span class="ticker__star">✦</span>
-        </>
-      ))}
+    <div class="hero__scroll-indicator" data-hero-cue aria-hidden="true">
+      <span class="hero__scroll-line"></span>
     </div>
   </div>
 </section>

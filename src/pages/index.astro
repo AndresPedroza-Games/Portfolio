@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Hero from '../components/Hero.astro';
+import Gameplay from '../components/Gameplay.astro';
 import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
 import About from '../components/About.astro';
@@ -9,13 +10,14 @@ import SiteFooter from '../components/SiteFooter.astro';
 ---
 
 <BaseLayout
-  title="Andres Pedroza — Game Programmer"
-  description="Portfolio of Andres Pedroza, a game programmer focused on gameplay, tools and the details that make games feel alive."
+  title="Andres Pedroza — Game Developer"
+  description="Portfolio of Andres Pedroza, a game developer focused on gameplay systems, physics, and tools."
 >
   <SiteHeader />
   <main id="main">
     <Hero />
     <Projects />
+    <Gameplay />
     <Skills />
     <About />
   </main>

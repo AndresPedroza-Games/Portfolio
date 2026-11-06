@@ -1,84 +1,151 @@
 ---
-const principles = [
-  'Prototype early, tune often.',
-  'Keep systems readable.',
-  'Details are the design.',
+/**
+ * Para poner tu propia foto en la columna izquierda debajo de Request Resume:
+ * 1. Guarda tu foto en `public/assets/` (ej. `public/assets/andres.webp` o `.jpg`)
+ * 2. Cambia `profilePhotoSrc` abajo por `'./assets/andres.webp'`.
+ */
+const profilePhotoSrc = './assets/profile-portrait.svg';
+
+const studentRoadmap = [
+  {
+    stage: 'YEAR 01 // FOUNDATIONS',
+    title: 'Computer Science & Core Programming',
+    focus: 'C++ · C# · Linear Algebra · Data Structures',
+    detail:
+      'Built a strong foundation in memory management, object-oriented architecture, vector math, and real-time game loops from scratch.',
+    status: 'Completed',
+  },
+  {
+    stage: 'YEAR 02 // ENGINES & PROTOTYPING',
+    title: 'Game Engines, Physics & Game Jams',
+    focus: 'Unity · Godot 4 · 2D/3D Physics · Rapid Prototyping',
+    detail:
+      'Transitioned into commercial engines, shipping playable game jam builds and designing modular state machines, tilemap tools, and vehicle controllers.',
+    status: 'Completed',
+  },
+  {
+    stage: 'YEAR 03 // ADVANCED SYSTEMS',
+    title: '3Cs Architecture, AI & Shaders',
+    focus: 'Unreal Engine 5 · GAS · Perception AI · HLSL',
+    detail:
+      'Focused on high-performance gameplay engineering: combat hitboxes, input buffering, spatial AI directors, and custom surface shaders.',
+    status: 'Completed',
+  },
+  {
+    stage: 'CURRENT // FINAL STAGE',
+    title: 'Vertical Slices & Studio Readiness',
+    focus: 'Optimization · Editor Tooling · Production Pipelines',
+    detail:
+      'Polishing 60 FPS vertical slices, building custom editor inspectors for team workflows, and preparing for studio Gameplay & Systems Programmer roles.',
+    status: 'In Progress',
+    current: true,
+  },
 ];
 ---
 
-<section class="section about" id="about">
-  <div class="site-container about__grid">
-    <aside class="about__aside" data-reveal>
-      <div class="profile-card">
-        <div class="profile-card__header">
-          <span>Player profile</span>
-          <span>No. 001</span>
+<section class="section about-section" id="about">
+  <div class="site-container about-layout">
+    <div class="about-aside" data-reveal>
+      <aside class="dossier-card" aria-label="Developer dossier">
+        <div class="dossier-card__top">
+          <span translate="no">DEV DOSSIER // AP-01</span>
+          <span class="dossier-card__status">ACTIVE</span>
         </div>
 
-        <div class="profile-card__avatar" aria-hidden="true">
-          <span class="avatar-ring avatar-ring--outer"></span>
-          <span class="avatar-ring avatar-ring--inner"></span>
-          <span class="avatar-cross avatar-cross--top"></span>
-          <span class="avatar-cross avatar-cross--bottom"></span>
-          <span class="avatar-initials">AP</span>
-        </div>
-
-        <div class="profile-card__name">
-          <strong>Andres Pedroza</strong>
-          <span>Game Programmer</span>
-        </div>
-
-        <dl class="profile-card__stats">
+        <div class="dossier-card__identity">
+          <div class="dossier-card__monogram" aria-hidden="true" translate="no">AP</div>
           <div>
-            <dt>Focus</dt>
-            <dd>Gameplay &amp; tools</dd>
+            <h3 translate="no">Andres Pedroza</h3>
+            <p>Game Developer</p>
+          </div>
+        </div>
+
+        <dl class="dossier-card__specs">
+          <div>
+            <dt>Discipline</dt>
+            <dd>Gameplay, 3Cs, AI &amp; Tooling</dd>
           </div>
           <div>
             <dt>Engines</dt>
-            <dd>Unity · Unreal · Godot</dd>
+            <dd translate="no">Unreal 5 · Unity · Godot 4</dd>
           </div>
           <div>
-            <dt>Origin</dt>
-            <dd>Curious tinkerer</dd>
+            <dt>Languages</dt>
+            <dd translate="no">C++ · C# · GDScript · HLSL</dd>
+          </div>
+          <div>
+            <dt>Approach</dt>
+            <dd>Systems-first, player-focused</dd>
           </div>
         </dl>
 
-        <div class="profile-card__footer" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span
-          ><span></span><span></span><span></span><span></span><span></span><span></span>
+        <div class="dossier-card__footer">
+          <a href="#contact" class="button button--primary button--full">Request Resume / Talk</a>
         </div>
+      </aside>
+
+      <figure class="profile-portrait">
+        <div class="profile-portrait__frame">
+          <img
+            src={profilePhotoSrc}
+            alt="Portrait of Andres Pedroza"
+            width="760"
+            height="880"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="profile-portrait__caption">
+          <span translate="no">ID // ANDRES PEDROZA</span>
+          <span>GAME DEVELOPER</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="about-editorial" data-reveal>
+      <p class="section-kicker">PROFILE &amp; ACADEMIC JOURNEY</p>
+      <h2 class="section-title">WRITING CODE WHERE ENGINEERING MEETS PLAYER INSTINCT.</h2>
+
+      <div class="about-editorial__prose">
+        <p>
+          I’m Andres Pedroza. My work sits right at the intersection of runtime engineering and game design—building
+          the locomotion, combat, camera, and AI systems that players interact with every second they hold the controller.
+        </p>
+        <p>
+          Whether I’m writing <span translate="no">C++</span> actors in <span translate="no">Unreal Engine 5</span>,
+          architecture in <span translate="no">Unity C#</span>, or rapid turn resolvers in
+          <span translate="no">Godot 4</span>, my goal stays the same: build clean, deterministic systems that empower
+          designers and reward players.
+        </p>
       </div>
-    </aside>
 
-    <div class="about__copy" data-reveal>
-      <p class="eyebrow">03 / About me</p>
-      <h2>A programmer with a <span class="accent">player's mindset.</span></h2>
+      <div class="roadmap-block">
+        <div class="roadmap-block__header">
+          <span class="section-kicker">STUDENT CAREER ROADMAP</span>
+          <span class="roadmap-block__tag" translate="no">PROGRESSION // 01 — 04</span>
+        </div>
 
-      <div class="about__text">
-        <p>
-          I'm Andres Pedroza, a game programmer who likes the space where technical systems meet
-          player instinct. I build the parts you notice through the controller, not the code.
-        </p>
-        <p>
-          My path into games started with curiosity: opening editors, taking prototypes apart and
-          rebuilding them until the movement clicked. That habit became a craft. I learned to think
-          in systems, prototype quickly and tune by feel.
-        </p>
-        <p>
-          Today I focus on gameplay, tools and the small moments that make a world feel real — the
-          weight of a jump, the timing of a hit, the half-second that makes a mechanic satisfying.
-        </p>
+        <ol class="career-roadmap" aria-label="Student career roadmap">
+          {studentRoadmap.map((step) => (
+            <li class:list={['roadmap-step', { 'is-current': step.current }]}>
+              <div class="roadmap-step__marker" aria-hidden="true">
+                <span class="roadmap-step__dot"></span>
+              </div>
+
+              <div class="roadmap-step__card">
+                <div class="roadmap-step__topline">
+                  <span class="roadmap-step__stage" translate="no">{step.stage}</span>
+                  <span class="roadmap-step__status">{step.status}</span>
+                </div>
+
+                <h3 class="roadmap-step__title">{step.title}</h3>
+                <p class="roadmap-step__focus" translate="no">{step.focus}</p>
+                <p class="roadmap-step__detail">{step.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-
-      <blockquote>
-        <p>“A good mechanic is easy to explain. A great one is hard to put down.”</p>
-      </blockquote>
-
-      <ul class="principles" aria-label="How I work">
-        {principles.map((principle) => (
-          <li>{principle}</li>
-        ))}
-      </ul>
     </div>
   </div>
 </section>
