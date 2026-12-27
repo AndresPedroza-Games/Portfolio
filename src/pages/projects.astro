@@ -56,73 +56,82 @@ const categoryFilters = [
               data-gallery-card
               data-engine={project.filterGroup}
             >
-              <div class="gallery-card__media">
-                <img
-                  class="gallery-card__img"
-                  src={project.mainImage}
-                  alt={`${project.title} main build screenshot`}
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="gallery-card__body">
-                <div class="gallery-card__meta">
-                  <span class="spotlight-slide__category" translate="no">
-                    {project.index} · {project.engine} &amp; {project.language} · {project.year}
-                  </span>
-                  <span class="spotlight-slide__role">{project.role}</span>
+              <div class="gallery-card__top">
+                <div class="gallery-card__media">
+                  <img
+                    class="gallery-card__img"
+                    src={project.mainImage}
+                    alt={`${project.title} main build screenshot`}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
-                <h2 class="gallery-card__title">{project.title}</h2>
-                <p class="gallery-card__description">{project.description}</p>
+                <div class="gallery-card__body">
+                  <div>
+                    <div class="gallery-card__meta">
+                      <span class="spotlight-slide__category" translate="no">
+                        {project.index} · {project.engine} &amp; {project.language} · {project.year}
+                      </span>
+                      <span class="spotlight-slide__role">{project.role}</span>
+                    </div>
 
-                <div class="spotlight-slide__arch">
-                  <span class="spotlight-slide__arch-label">SYSTEM ARCHITECTURE</span>
-                  <p>{project.architecture}</p>
-                </div>
+                    <h2 class="gallery-card__title">{project.title}</h2>
+                    <p class="gallery-card__description">{project.description}</p>
 
-                <ul class="gallery-card__highlights" aria-label={`Engineering highlights for ${project.title}`}>
-                  {project.highlights.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
+                    <div class="spotlight-slide__arch">
+                      <span class="spotlight-slide__arch-label">SYSTEM ARCHITECTURE</span>
+                      <p>{project.architecture}</p>
+                    </div>
 
-                <div class="gallery-card__showcase">
-                  <div class="gallery-card__video-box">
-                    <span class="spotlight-slide__arch-label">GAMEPLAY CAPTURE</span>
-                    <video
-                      class="gallery-card__video"
-                      src={project.gameplayVideo}
-                      poster={project.mainImage}
-                      controls
-                      preload="metadata"
-                      playsinline
-                    ></video>
+                    <ul class="gallery-card__highlights" aria-label={`Engineering highlights for ${project.title}`}>
+                      {project.highlights.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
                   </div>
 
-                  {project.secondaryImage && (
-                    <div class="gallery-card__secondary-img">
-                      <span class="spotlight-slide__arch-label">ADDITIONAL CAPTURE / CREDITS</span>
-                      <img
-                        src={project.secondaryImage}
-                        alt={`${project.title} secondary screenshot or credits`}
-                        width="1280"
-                        height="720"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  )}
+                  <div class="gallery-card__footer">
+                    <ul class="tag-list" aria-label={`Technologies used in ${project.title}`}>
+                      {project.tags.map((tag) => <li translate="no">{tag}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class:list={[
+                  'gallery-card__showcase',
+                  { 'gallery-card__showcase--single': !project.secondaryImage },
+                ]}
+              >
+                <div class="gallery-card__video-box">
+                  <span class="spotlight-slide__arch-label">GAMEPLAY CAPTURE</span>
+                  <video
+                    class="gallery-card__video"
+                    src={project.gameplayVideo}
+                    poster={project.mainImage}
+                    controls
+                    preload="metadata"
+                    playsinline
+                  ></video>
                 </div>
 
-                <div class="gallery-card__footer">
-                  <ul class="tag-list" aria-label={`Technologies used in ${project.title}`}>
-                    {project.tags.map((tag) => <li translate="no">{tag}</li>)}
-                  </ul>
-                </div>
+                {project.secondaryImage && (
+                  <div class="gallery-card__secondary-img">
+                    <span class="spotlight-slide__arch-label">ADDITIONAL CAPTURE / CREDITS</span>
+                    <img
+                      src={project.secondaryImage}
+                      alt={`${project.title} secondary screenshot or credits`}
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                )}
               </div>
             </article>
           ))}
