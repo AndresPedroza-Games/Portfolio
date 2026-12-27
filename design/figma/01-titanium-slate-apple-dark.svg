@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="3120" viewBox="0 0 1440 3120" fill="none">
+  <defs>
+    <radialGradient id="c1-hero-glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#2997FF" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#0B1220" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="c1-video-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141824" />
+      <stop offset="100%" stop-color="#090B10" />
+    </linearGradient>
+    <linearGradient id="c1-card-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16161A" />
+      <stop offset="100%" stop-color="#0E0E11" />
+    </linearGradient>
+  </defs>
+
+  <rect id="Canvas_Background" width="1440" height="3120" fill="#000000" />
+
+  <g id="01_Top_Navigation">
+    <rect x="0" y="0" width="1440" height="64" fill="#000000" fill-opacity="0.82" />
+    <line x1="0" y1="64" x2="1440" y2="64" stroke="#FFFFFF" stroke-opacity="0.09" />
+    <text x="120" y="38" fill="#F5F5F7" font-family="Inter, SF Pro Display, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.3">Andres Pedroza</text>
+    <g id="Nav_Links">
+      <text x="615" y="37" fill="#F5F5F7" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="500">Home</text>
+      <text x="692" y="37" fill="#86868B" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="500">Projects</text>
+      <text x="782" y="37" fill="#86868B" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="500">Profile</text>
+    </g>
+    <g id="Nav_CTA">
+      <rect x="1196" y="18" width="124" height="28" rx="14" fill="#2997FF" fill-opacity="0.14" stroke="#2997FF" stroke-opacity="0.5" />
+      <text x="1258" y="36" fill="#2997FF" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Available</text>
+    </g>
+  </g>
+
+  <g id="02_Hero_Scrollytelling">
+    <rect x="0" y="64" width="1440" height="780" fill="url(#c1-hero-glow)" />
+    <circle cx="720" cy="420" r="240" stroke="#2997FF" stroke-opacity="0.16" stroke-width="1" />
+    <circle cx="720" cy="420" r="360" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
+    <text x="720" y="425" fill="#F5F5F7" font-family="Inter, SF Pro Display, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3" text-anchor="middle">ANDRES PEDROZA</text>
+    <text x="720" y="476" fill="#2997FF" font-family="Inter, SF Pro Display, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="8" text-anchor="middle">GAME DEVELOPER</text>
+    <line x1="720" y1="740" x2="720" y2="796" stroke="#2997FF" stroke-width="1.5" />
+    <text x="720" y="818" fill="#86868B" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="11" letter-spacing="2" text-anchor="middle">SCROLL TO EXPLORE</text>
+  </g>
+
+  <g id="03_Gameplay_Showcase">
+    <text x="120" y="950" fill="#2997FF" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.8">FEATURED GAMEPLAY</text>
+    <text x="120" y="1002" fill="#F5F5F7" font-family="Inter, SF Pro Display, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.5">Engineered to feel immediate.</text>
+    <g id="Gameplay_Tabs">
+      <rect x="120" y="1032" width="128" height="34" rx="17" fill="#F5F5F7" />
+      <text x="184" y="1054" fill="#000000" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sundered Sky</text>
+      <rect x="260" y="1032" width="132" height="34" rx="17" fill="#16161A" stroke="#FFFFFF" stroke-opacity="0.12" />
+      <text x="326" y="1054" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Vanishing Twin</text>
+      <rect x="404" y="1032" width="104" height="34" rx="17" fill="#16161A" stroke="#FFFFFF" stroke-opacity="0.12" />
+      <text x="456" y="1054" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Game AI</text>
+      <rect x="520" y="1032" width="124" height="34" rx="17" fill="#16161A" stroke="#FFFFFF" stroke-opacity="0.12" />
+      <text x="582" y="1054" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Tactical Tetris</text>
+    </g>
+    <rect x="120" y="1088" width="1200" height="540" rx="20" fill="url(#c1-video-grad)" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <circle cx="720" cy="1358" r="42" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.3" />
+    <polygon points="712,1342 738,1358 712,1374" fill="#F5F5F7" />
+    <text x="156" y="1598" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="13">In-engine capture — Sundered Sky (Unity · C#)</text>
+  </g>
+
+  <g id="04_Projects_Carousel">
+    <text x="120" y="1740" fill="#2997FF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.8">SELECTED WORK</text>
+    <text x="120" y="1792" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.5">Built in Unity &amp; C#.</text>
+    <text x="1192" y="1788" fill="#2997FF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500">All Projects &gt;</text>
+
+    <g id="Slide_01_Vanishing_Twin">
+      <rect x="120" y="1830" width="960" height="440" rx="20" fill="url(#c1-card-grad)" stroke="#FFFFFF" stroke-opacity="0.14" />
+      <rect x="120" y="1830" width="540" height="440" rx="20" fill="#121722" />
+      <text x="390" y="2055" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="14" text-anchor="middle">[ Vanishing Twin Main Screenshot ]</text>
+      <text x="700" y="1894" fill="#2997FF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">01 · UNITY &amp; C# · 2026</text>
+      <text x="700" y="1942" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-1">Vanishing Twin</text>
+      <text x="700" y="1984" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="15">Atmospheric 3D mystery with Team Klinikum.</text>
+      <text x="700" y="2008" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="15">Diegetic clipboard UI &amp; state serialization.</text>
+      <rect x="700" y="2182" width="136" height="38" rx="19" fill="#F5F5F7" />
+      <text x="768" y="2206" fill="#000000" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Inspect Build</text>
+    </g>
+
+    <g id="Slide_02_Peek" opacity="0.45">
+      <rect x="1108" y="1830" width="332" height="440" rx="20" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.1" />
+      <text x="1148" y="1894" fill="#2997FF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">02 · SUNDERED SKY</text>
+    </g>
+  </g>
+
+  <g id="05_Skills_Specs">
+    <line x1="120" y1="2380" x2="1320" y2="2380" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <g id="Skill_Col_1">
+      <text x="120" y="2426" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5">LANGUAGES</text>
+      <text x="120" y="2474" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">C#</text>
+      <text x="120" y="2514" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">HTML / CSS</text>
+      <text x="120" y="2554" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">HLSL</text>
+    </g>
+    <g id="Skill_Col_2">
+      <text x="540" y="2426" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5">ENGINES &amp; 3D</text>
+      <text x="540" y="2474" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">Unity (3D &amp; 2D)</text>
+      <text x="540" y="2514" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">Unity ML-Agents</text>
+      <text x="540" y="2554" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">Blender</text>
+    </g>
+    <g id="Skill_Col_3">
+      <text x="960" y="2426" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5">FRAMEWORKS &amp; WEB</text>
+      <text x="960" y="2474" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">Astro</text>
+      <text x="960" y="2514" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">Tailwind CSS</text>
+      <text x="960" y="2554" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600">.NET · Git</text>
+    </g>
+    <line x1="120" y1="2610" x2="1320" y2="2610" stroke="#FFFFFF" stroke-opacity="0.1" />
+  </g>
+
+  <g id="06_Profile_And_Footer">
+    <rect x="120" y="2670" width="1200" height="310" rx="24" fill="#111114" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="172" y="2742" fill="#2997FF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.6">DÜSSELDORF, GERMANY · B.SC. GAME DESIGN</text>
+    <text x="172" y="2800" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">Let’s build something worth playing.</text>
+    <text x="172" y="2846" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="16">andresepedrozarpraxis@gmail.com  ·  +49 176 60869856  ·  ES / DE (C2) / EN (C1)</text>
+    <rect x="172" y="2886" width="176" height="44" rx="22" fill="#2997FF" />
+    <text x="260" y="2913" fill="#000000" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Download CV (PDF)</text>
+    <rect x="364" y="2886" width="144" height="44" rx="22" fill="#1D1D22" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="436" y="2913" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle">View Profile</text>
+    <text x="120" y="3054" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="13">© 2026 Andres Pedroza · Concept 01: Titanium Slate (Apple Pro Dark)</text>
+  </g>
+</svg>

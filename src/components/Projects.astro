@@ -1,88 +1,6 @@
 ---
 import ProjectCard from './ProjectCard.astro';
-
-const projects = [
-  {
-    id: 'neon-drift',
-    index: '01',
-    title: 'Neon Drift',
-    category: 'Arcade Racing · Vehicle Physics',
-    year: '2026',
-    role: 'Lead Gameplay & Vehicle Systems',
-    architecture: 'Custom raycast suspension, slip-curve tire model & dynamic speed-FOV camera rig',
-    description:
-      'High-speed arcade racer engineered around momentum conservation, surface grip transitions, and an input-buffered drift state machine that rewards corner commitment.',
-    tags: ['Unity', 'C#', 'Vehicle Physics', 'Camera Systems'],
-    art: 'neon',
-    featured: true,
-  },
-  {
-    id: 'dead-signal',
-    index: '02',
-    title: 'Dead Signal',
-    category: 'Atmospheric Horror · AI & Sensory Systems',
-    year: '2025',
-    role: 'AI & Gameplay Programmer',
-    architecture: 'Acoustic propagation grid, utility-driven stalker director & dynamic light occlusion',
-    description:
-      'First-person survival prototype where sound propagation, shadow density, and a persistent two-tier AI director drive tension without scripted jump scares.',
-    tags: ['Unreal Engine 5', 'C++', 'Perception AI', 'Audio Systems'],
-    art: 'signal',
-    featured: true,
-  },
-  {
-    id: 'paper-kingdoms',
-    index: '03',
-    title: 'Paper Kingdoms',
-    category: 'Turn-Based Strategy · Grid Architecture',
-    year: '2025',
-    role: 'Systems & Tools Programmer',
-    architecture: 'Command-pattern turn resolver, deterministic undo stack & custom tilemap inspector',
-    description:
-      'Tactile turn-based strategy game about rebuilding a folded world. Built on a deterministic command queue that supports instant rewind and rapid level authoring.',
-    tags: ['Godot 4', 'GDScript', 'Turn Architecture', 'Editor Tooling'],
-    art: 'paper',
-  },
-  {
-    id: 'mecha-yard',
-    index: '04',
-    title: 'Mecha Yard',
-    category: 'Modular Sandbox · Constraint Physics',
-    year: '2024',
-    role: 'Physics & Gameplay Programmer',
-    architecture: 'Graph-based rigidbody assembly, torque distribution solver & runtime joint stress',
-    description:
-      'Modular vehicle and walker sandbox focused on expressive mechanical construction, real-time center-of-mass recalculation, and physical part destruction.',
-    tags: ['Unity', 'C#', 'Physics Solver', 'Procedural Animation'],
-    art: 'mecha',
-  },
-  {
-    id: 'tiny-tactics',
-    index: '05',
-    title: 'Tiny Tactics',
-    category: 'Tactical Puzzle · Pathfinding & UI',
-    year: '2024',
-    role: 'Gameplay Programmer',
-    architecture: 'A* threat-map overlay, telegraph preview pipeline & zero-allocation board state',
-    description:
-      'Compact tactical puzzle combat on tight 8×8 boards where every enemy intention is telegraphed cleanly and positioning chains create emergent combos.',
-    tags: ['Unity', 'C#', 'A* Pathfinding', 'Tactical UI'],
-    art: 'tactics',
-  },
-  {
-    id: 'lumen',
-    index: '06',
-    title: 'Lumen',
-    category: 'Spatial Puzzle · Rendering & Shaders',
-    year: '2023',
-    role: 'Graphics & Gameplay Programmer',
-    architecture: 'Recursive ray-beam reflection solver, custom HLSL light prisms & state triggers',
-    description:
-      'Quiet architectural puzzle game about refracting and splitting light beams across ancient chambers, coupling custom shader feedback directly to gameplay logic.',
-    tags: ['Unreal Engine 5', 'HLSL', 'C++', 'Shader Systems'],
-    art: 'lumen',
-  },
-] as const;
+import { projectsData as projects } from '../data/projects';
 ---
 
 <section
@@ -94,15 +12,8 @@ const projects = [
 >
   <div class="site-container">
     <header class="projects-header" data-reveal>
-      <div class="projects-header__intro">
-        <p class="section-kicker">SPOTLIGHT ARCHIVE // SELECTED GAMES</p>
-        <h2 class="section-title">BUILT TO BE PLAYED.</h2>
-      </div>
-
-      <p class="projects-header__summary">
-        Playable prototypes, combat sandboxes, and vertical slices. Use the selector bar, arrow keys,
-        or drag the stage to inspect each project’s runtime systems.
-      </p>
+      <h2 class="section-label">SELECTED WORK</h2>
+      <a href="./projects.html" class="section-link">All Projects →</a>
     </header>
 
     <div class="carousel-toolbar" data-reveal>
@@ -173,15 +84,11 @@ const projects = [
   <div class="site-container">
     <div class="carousel-footer">
       <div class="carousel-progress" aria-hidden="true">
-        <div class="carousel-progress__bar" data-carousel-progress style="transform: scaleX(0.1667);"></div>
+        <div class="carousel-progress__bar" data-carousel-progress style="transform: scaleX(0.25);"></div>
       </div>
       <p class="sr-only" aria-live="polite" data-carousel-status>
         Showing project 1 of {projects.length}: {projects[0].title}
       </p>
-      <div class="carousel-hint" aria-hidden="true">
-        <span>Drag stage or press ← / → to navigate</span>
-        <span translate="no">SPOTLIGHT MODE // ACTIVE</span>
-      </div>
     </div>
   </div>
 </section>

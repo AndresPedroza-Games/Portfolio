@@ -1,183 +1,53 @@
 ---
-/**
- * Para usar tu propio video de gameplay:
- * 1. Guarda tu archivo en `public/assets/` (ej. `public/assets/gameplay.mp4`)
- * 2. Pon la ruta en `videoSrc: './assets/gameplay.mp4'` abajo.
- * Mientras `videoSrc` esté vacío (''), se mostrará la escena de gameplay interactiva en vivo.
- */
-const gameplayConfig = {
-  projectTitle: 'NEON DRIFT',
-  subtitle: 'Arcade Vehicle Physics & Drift State Machine',
-  engine: 'Unity · C#',
-  buildTag: 'BUILD v0.4.2 // 60 FPS',
-  videoSrc: '',
-  posterSrc: './assets/hero-showcase.svg',
-};
+import { projectsData } from '../data/projects';
+
+const featuredProject = projectsData[1];
 ---
 
 <section class="section gameplay-section" id="gameplay" aria-labelledby="gameplay-heading">
   <div class="site-container">
     <header class="gameplay-header" data-reveal>
-      <div>
-        <p class="section-kicker">FEATURED GAMEPLAY</p>
-        <h2 class="section-title" id="gameplay-heading">{gameplayConfig.projectTitle}</h2>
-      </div>
-      <div class="gameplay-header__meta">
-        <span class="gameplay-header__sub">{gameplayConfig.subtitle}</span>
-        <span class="gameplay-header__badge" translate="no">{gameplayConfig.engine}</span>
+      <h2 class="section-label" id="gameplay-heading">FEATURED GAMEPLAY</h2>
+
+      <div class="gameplay-stage__selector" role="tablist" aria-label="Select gameplay video">
+        {projectsData.map((proj, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 1 ? 'true' : 'false'}
+            class:list={['gameplay-clip-btn', { 'is-active': idx === 1 }]}
+            data-gameplay-clip={proj.gameplayVideo}
+            data-gameplay-poster={proj.mainImage}
+            data-gameplay-name={proj.title}
+            data-gameplay-cat={proj.category}
+          >
+            <span>{proj.title}</span>
+          </button>
+        ))}
       </div>
     </header>
 
     <div class="gameplay-stage" data-gameplay-stage data-reveal>
       <div class="gameplay-stage__viewport">
-        {gameplayConfig.videoSrc ? (
-          <video
-            class="gameplay-stage__video"
-            src={gameplayConfig.videoSrc}
-            poster={gameplayConfig.posterSrc}
-            autoplay
-            muted
-            loop
-            playsinline
-            data-gameplay-video
-          ></video>
-        ) : (
-          <div class="gameplay-sim" aria-hidden="true">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="presentation">
-              <defs>
-                <linearGradient id="gp-sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#06070c" />
-                  <stop offset="52%" stop-color="#0f172a" />
-                  <stop offset="100%" stop-color="#08080b" />
-                </linearGradient>
-                <radialGradient id="gp-sun" cx="50%" cy="42%" r="32%">
-                  <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85" />
-                  <stop offset="45%" stop-color="#3b82f6" stop-opacity="0.35" />
-                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="gp-road" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0d1018" />
-                  <stop offset="100%" stop-color="#07070a" />
-                </linearGradient>
-              </defs>
-
-              <rect width="1280" height="720" fill="url(#gp-sky)" />
-              <circle cx="640" cy="280" r="340" fill="url(#gp-sun)" />
-
-              <!-- Sun core -->
-              <circle cx="640" cy="272" r="96" fill="#3b82f6" opacity="0.88" />
-              <g fill="#0f172a">
-                <rect x="530" y="268" width="220" height="6" />
-                <rect x="530" y="286" width="220" height="9" />
-                <rect x="530" y="308" width="220" height="12" />
-                <rect x="530" y="334" width="220" height="16" />
-              </g>
-
-              <!-- Distant city / mountain silhouette -->
-              <path
-                d="M0 360 L110 332 L210 348 L340 304 L460 350 L580 328 L700 350 L820 314 L960 346 L1110 318 L1280 348 V380 H0 Z"
-                fill="#0a0b10"
-              />
-
-              <!-- Road Floor -->
-              <rect x="0" y="366" width="1280" height="354" fill="url(#gp-road)" />
-
-              <!-- Perspective Grid -->
-              <g stroke="#3b82f6" stroke-opacity="0.22" stroke-width="1.2">
-                <line x1="640" y1="366" x2="-320" y2="720" />
-                <line x1="640" y1="366" x2="20" y2="720" />
-                <line x1="640" y1="366" x2="310" y2="720" />
-                <line x1="640" y1="366" x2="970" y2="720" />
-                <line x1="640" y1="366" x2="1260" y2="720" />
-                <line x1="640" y1="366" x2="1600" y2="720" />
-                <line x1="0" y1="400" x2="1280" y2="400" />
-                <line x1="0" y1="446" x2="1280" y2="446" />
-                <line x1="0" y1="510" x2="1280" y2="510" />
-                <line x1="0" y1="596" x2="1280" y2="596" />
-              </g>
-
-              <!-- Main Track Asphalt -->
-              <polygon points="540,366 740,366 1060,720 220,720" fill="#06070a" opacity="0.92" />
-              <line x1="540" y1="366" x2="220" y2="720" stroke="#3b82f6" stroke-width="3" />
-              <line x1="740" y1="366" x2="1060" y2="720" stroke="#3b82f6" stroke-width="3" />
-
-              <!-- Animated Road Center Dashes -->
-              <line
-                class="gp-road-dash"
-                x1="640"
-                y1="370"
-                x2="640"
-                y2="720"
-                stroke="#f3efe6"
-                stroke-width="4"
-                stroke-dasharray="28 36"
-                stroke-opacity="0.7"
-              />
-
-              <!-- Speed streaks -->
-              <g class="gp-speed-lines" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55">
-                <line x1="490" y1="440" x2="310" y2="620" />
-                <line x1="790" y1="440" x2="970" y2="620" />
-                <line x1="440" y1="490" x2="210" y2="680" />
-                <line x1="840" y1="490" x2="1070" y2="680" />
-              </g>
-
-              <!-- Player Vehicle with Drift Sway -->
-              <g class="gp-car-rig" transform="translate(640 578)">
-                <!-- Tire slip trails -->
-                <path
-                  d="M-64,34 Q-42,88 -18,142 M64,34 Q82,88 106,142"
-                  fill="none"
-                  stroke="#3b82f6"
-                  stroke-width="6"
-                  stroke-opacity="0.32"
-                />
-                <!-- Shadow -->
-                <ellipse cx="0" cy="36" rx="108" ry="18" fill="#000000" opacity="0.75" />
-                <!-- Chassis -->
-                <polygon points="-86,20 -58,-20 58,-20 86,20" fill="#1a1d28" stroke="#f3efe6" stroke-width="2" />
-                <rect x="-68" y="-4" width="136" height="32" rx="4" fill="#11131b" stroke="#3b82f6" stroke-width="1.5" />
-                <!-- Cockpit canopy -->
-                <polygon points="-42,-18 42,-18 54,4 -54,4" fill="#07080c" stroke="#f3efe6" stroke-opacity="0.35" />
-                <!-- Tail lights -->
-                <rect x="-60" y="6" width="34" height="10" fill="#3b82f6" />
-                <rect x="26" y="6" width="34" height="10" fill="#3b82f6" />
-                <rect x="-14" y="9" width="28" height="4" fill="#f3efe6" />
-                <!-- Exhaust boost glow -->
-                <circle cx="-24" cy="28" r="7" fill="#60a5fa" />
-                <circle cx="24" cy="28" r="7" fill="#60a5fa" />
-              </g>
-            </svg>
-
-            <!-- Minimal In-Game Telemetry Overlay -->
-            <div class="gameplay-hud" translate="no">
-              <div class="gameplay-hud__top">
-                <span class="gameplay-hud__rec"><i></i> LIVE CAPTURE // {gameplayConfig.buildTag}</span>
-                <span class="gameplay-hud__sys">SLIP-ANGLE SOLVER: ACTIVE</span>
-              </div>
-              <div class="gameplay-hud__bottom">
-                <div class="gameplay-hud__metric">
-                  <small>SPEED</small>
-                  <strong data-gameplay-speed>248 KM/H</strong>
-                </div>
-                <div class="gameplay-hud__metric">
-                  <small>DRIFT ANGLE</small>
-                  <strong data-gameplay-angle>+18.4°</strong>
-                </div>
-                <div class="gameplay-hud__metric">
-                  <small>FRAME TIME</small>
-                  <strong>16.6 MS</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        <video
+          class="gameplay-stage__video"
+          src={featuredProject.gameplayVideo}
+          poster={featuredProject.mainImage}
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          data-gameplay-video
+        ></video>
       </div>
 
       <div class="gameplay-stage__bar">
         <div class="gameplay-stage__info">
           <span class="gameplay-stage__dot" aria-hidden="true"></span>
-          <span>Real-time controller capture — <strong>{gameplayConfig.projectTitle}</strong></span>
+          <span>
+            In-engine capture — <strong data-gameplay-bar-title>{featuredProject.title}</strong> (<span translate="no">Unity · C#</span>)
+          </span>
         </div>
 
         <button
@@ -185,7 +55,7 @@ const gameplayConfig = {
           class="gameplay-stage__toggle"
           data-gameplay-toggle
           aria-pressed="false"
-          aria-label="Pause gameplay preview"
+          aria-label="Pause gameplay video"
         >
           <span data-gameplay-toggle-label>Pause</span>
         </button>

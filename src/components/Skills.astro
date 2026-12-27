@@ -1,43 +1,27 @@
 ---
-const skillGroups = [
+const skillSpecs = [
   {
-    index: '01',
-    category: 'Programming Languages',
-    items: ['C++', 'C#', 'GDScript', 'HLSL'],
+    label: 'LANGUAGES',
+    items: 'C# · HTML / CSS · HLSL',
   },
   {
-    index: '02',
-    category: 'Game Engines',
-    items: ['Unreal Engine 5', 'Unity', 'Godot 4'],
+    label: 'ENGINES & 3D',
+    items: 'Unity · ML-Agents · Blender',
   },
   {
-    index: '03',
-    category: 'Frameworks & Tools',
-    items: ['.NET', 'Unreal GAS', 'FMOD', 'Git / Perforce'],
+    label: 'FRAMEWORKS',
+    items: 'Astro · Tailwind · .NET · Git',
   },
 ];
 ---
 
-<section class="section skills-section" id="skills" aria-labelledby="skills-heading">
+<section class="section skills-section" id="skills" aria-label="Technical skills">
   <div class="site-container">
-    <header class="skills-minimal-header" data-reveal>
-      <p class="section-kicker">SKILLS &amp; STACK</p>
-      <h2 class="section-title" id="skills-heading">CORE TOOLKIT.</h2>
-    </header>
-
-    <div class="skills-minimal-grid">
-      {skillGroups.map((group) => (
-        <div class="skills-minimal-col" data-reveal>
-          <div class="skills-minimal-col__head">
-            <span class="skills-minimal-col__index" translate="no">{group.index}</span>
-            <h3 class="skills-minimal-col__title">{group.category}</h3>
-          </div>
-
-          <ul class="skills-minimal-col__list" aria-label={group.category}>
-            {group.items.map((item) => (
-              <li translate="no">{item}</li>
-            ))}
-          </ul>
+    <div class="skills-spec-strip" data-reveal>
+      {skillSpecs.map((spec) => (
+        <div class="skills-spec-col">
+          <h2 class="skills-spec-col__label">{spec.label}</h2>
+          <p class="skills-spec-col__items" translate="no">{spec.items}</p>
         </div>
       ))}
     </div>

@@ -1,67 +1,84 @@
 ---
 const footerNav = [
-  { label: 'Home', href: '#home' },
-  { label: 'Games', href: '#projects' },
-  { label: 'Gameplay', href: '#gameplay' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Profile', href: '#about' },
+  { label: 'Home', href: './index.html' },
+  { label: 'Projects', href: './projects.html' },
+  { label: 'Profile', href: './about.html' },
 ];
+
+const profilePhotoSrc = './assets/profile-portrait.svg';
+const cvHref = './Andres%20Pedroza%20CV%20EN.pdf';
 ---
 
 <footer class="site-footer" id="contact">
   <div class="site-container">
-    <div class="contact-banner" data-reveal>
-      <div class="contact-banner__meta">
-        <span class="section-kicker">DIRECT CHANNEL // CONTACT</span>
-        <span class="contact-banner__availability">
-          <i aria-hidden="true"></i> Available for Game Developer Roles
-        </span>
-      </div>
+    <div class="footer-profile-card" data-reveal>
+      <figure class="footer-profile-card__portrait">
+        <img
+          src={profilePhotoSrc}
+          alt="Portrait of Andres Pedroza"
+          width="760"
+          height="880"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
 
-      <div class="contact-banner__grid">
-        <div>
-          <h2 class="contact-banner__title">LET’S BUILD SOMETHING WORTH PLAYING.</h2>
-          <p class="contact-banner__sub">
-            Hiring for a game developer, gameplay programmer, or systems engineer? Send a note directly—I’m always
-            happy to talk shop, share code samples, or walk through a build.
-          </p>
+      <div class="footer-profile-card__body">
+        <p class="section-label">PROFILE · DÜSSELDORF, GERMANY</p>
+        <h2 class="footer-profile-card__title">B.Sc. Game Design (2024–2028)</h2>
+
+        <p class="footer-profile-card__meta">
+          Trilingual (ES / DE C2 / EN C1) · <span translate="no">Media Design Hochschule Düsseldorf</span>.
+        </p>
+
+        <div class="footer-profile-card__contact">
+          <a href="mailto:andresepedrozarpraxis@gmail.com" translate="no">andresepedrozarpraxis@gmail.com</a>
+          <span aria-hidden="true">·</span>
+          <a href="tel:+4917660869856" translate="no">+49 176 60869856</a>
         </div>
 
-        <div class="contact-banner__cta">
-          <a class="contact-email" href="mailto:hello@andrespedroza.com" translate="no">
-            <span>hello@andrespedroza.com</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17L17 7M9 7h8v8" />
-            </svg>
+        <div class="footer-profile-card__actions">
+          <a
+            href={cvHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button--primary"
+          >
+            Download CV (PDF)
           </a>
-          <div class="contact-socials">
-            <a href="https://github.com/AndresPedroza-Games" target="_blank" rel="noreferrer" translate="no">GitHub</a>
-            <a href="https://www.linkedin.com/in/andrespedroza" target="_blank" rel="noreferrer" translate="no">LinkedIn</a>
-            <a href="https://andrespedroza.itch.io" target="_blank" rel="noreferrer" translate="no">itch.io</a>
-          </div>
+          <a href="./about.html#roadmap" class="button button--secondary">
+            Career Roadmap
+          </a>
+          <a
+            href="https://github.com/AndresPedroza-Games"
+            target="_blank"
+            rel="noreferrer"
+            class="footer-profile-card__text-link"
+            translate="no"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/andres-pedroza-"
+            target="_blank"
+            rel="noreferrer"
+            class="footer-profile-card__text-link"
+            translate="no"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
     </div>
 
     <div class="footer-bar">
-      <div class="footer-bar__brand">
-        <a class="brand" href="#home" aria-label="Andres Pedroza — Home">
-          <span class="brand__mark" aria-hidden="true" translate="no">AP</span>
-          <span class="brand__text">
-            <strong translate="no">Andres Pedroza</strong>
-            <small>Game Developer</small>
-          </span>
-        </a>
-      </div>
+      <p class="footer-bar__copy">© <span data-year>2026</span> <span translate="no">Andres Pedroza</span>.</p>
 
       <nav class="footer-bar__nav" aria-label="Footer navigation">
         {footerNav.map((item) => <a href={item.href}>{item.label}</a>)}
       </nav>
 
-      <div class="footer-bar__copy">
-        <p>© <span data-year>2026</span> <span translate="no">Andres Pedroza</span>.</p>
-        <a href="#home" class="back-top">Back to top ↑</a>
-      </div>
+      <a href="#" class="back-top">Back to top ↑</a>
     </div>
   </div>
 </footer>

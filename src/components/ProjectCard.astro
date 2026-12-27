@@ -1,22 +1,8 @@
 ---
-import ProjectArt from './ProjectArt.astro';
-
-interface Project {
-  id: string;
-  index: string;
-  title: string;
-  category: string;
-  year: string;
-  role: string;
-  architecture: string;
-  description: string;
-  tags: readonly string[];
-  art: 'neon' | 'paper' | 'signal' | 'tactics' | 'mecha' | 'lumen';
-  featured?: boolean;
-}
+import type { ProjectItem } from '../data/projects';
 
 interface Props {
-  project: Project;
+  project: ProjectItem;
   index: number;
   total: number;
 }
@@ -30,47 +16,39 @@ const { project, index, total } = Astro.props;
   aria-labelledby={`tab-${project.id}`}
   aria-roledescription="slide"
   aria-label={`${index + 1} of ${total}: ${project.title}`}
-  class:list={[
-    'spotlight-slide',
-    `spotlight-slide--${project.art}`,
-    { 'is-active': index === 0 },
-  ]}
+  class:list={['spotlight-slide', { 'is-active': index === 0 }]}
   data-carousel-slide={index}
   data-project-title={project.title}
 >
   <div class="spotlight-slide__frame">
     <div class="spotlight-slide__media">
-      <ProjectArt variant={project.art} />
-      <div class="spotlight-slide__vignette" aria-hidden="true"></div>
-
-      <div class="spotlight-slide__hud">
-        <span class="spotlight-slide__index" translate="no">
-          FILE // {project.index}
-        </span>
-        <div class="spotlight-slide__badges">
-          {project.featured && (
-            <span class="spotlight-slide__badge spotlight-slide__badge--signal">
-              SPOTLIGHT BUILD
-            </span>
-          )}
-          <span class="spotlight-slide__badge" translate="no">{project.year}</span>
-        </div>
-      </div>
+      <img
+        class="spotlight-slide__img"
+        src={project.mainImage}
+        alt={`${project.title} screenshot`}
+        width="1280"
+        height="720"
+        loading={index === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+      />
     </div>
 
     <div class="spotlight-slide__content">
-      <div class="spotlight-slide__meta">
-        <span class="spotlight-slide__category">{project.category}</span>
-        <span class="spotlight-slide__role">{project.role}</span>
-      </div>
+      <div>
+        <div class="spotlight-slide__meta">
+          <span class="spotlight-slide__category" translate="no">
+            {project.index} · {project.engine} &amp; {project.language} · {project.year}
+          </span>
+          <span class="spotlight-slide__role">{project.role}</span>
+        </div>
 
-      <h3 class="spotlight-slide__title">{project.title}</h3>
+        <h3 class="spotlight-slide__title">{project.title}</h3>
+        <p class="spotlight-slide__description">{project.description}</p>
 
-      <p class="spotlight-slide__description">{project.description}</p>
-
-      <div class="spotlight-slide__arch">
-        <span class="spotlight-slide__arch-label">SYSTEM ARCHITECTURE</span>
-        <p>{project.architecture}</p>
+        <div class="spotlight-slide__arch">
+          <span class="spotlight-slide__arch-label">SYSTEM ARCHITECTURE</span>
+          <p>{project.architecture}</p>
+        </div>
       </div>
 
       <div class="spotlight-slide__bottom">
@@ -78,14 +56,13 @@ const { project, index, total } = Astro.props;
           {project.tags.map((tag) => <li translate="no">{tag}</li>)}
         </ul>
 
-        <button
-          type="button"
-          class="spotlight-slide__focus-btn"
-          data-carousel-select={index}
-          aria-label={`Center ${project.title} in spotlight`}
+        <a
+          href={`./projects.html#project-${project.id}`}
+          class="button button--ink button--sm"
+          aria-label={`Inspect ${project.title} in full gallery`}
         >
-          Focus Slide
-        </button>
+          Inspect Build
+        </a>
       </div>
     </div>
   </div>

@@ -43,7 +43,12 @@ function updateHeroScrollytelling() {
 
 function setHeaderState() {
   if (!header) return;
-  header.classList.toggle('is-scrolled', window.scrollY > 32);
+  if (heroSection && header.getAttribute('data-current-page') === 'home') {
+    const heroThreshold = Math.max(40, heroSection.offsetHeight - window.innerHeight * 1.15);
+    header.classList.toggle('is-scrolled', window.scrollY > heroThreshold);
+  } else {
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
 }
 
 function closeNavigation() {
@@ -97,7 +102,7 @@ window.addEventListener('resize', () => {
 /* Scroll state and active navigation */
 
 function updateActiveNavigation() {
-  if (!sections.length) return;
+  if (!sections.length || header?.getAttribute('data-current-page') !== 'home') return;
 
   let activeId = sections[0].id;
   const offset = 116;
@@ -113,7 +118,7 @@ function updateActiveNavigation() {
   if (nearBottom) activeId = 'contact';
 
   navLinks.forEach((link) => {
-    const isActive = link.getAttribute('href') === `#${activeId}`;
+    const isActive = link.getAttribute('data-nav-link') === activeId;
     link.classList.toggle('is-active', isActive);
     if (isActive) {
       link.setAttribute('aria-current', 'location');
@@ -130,7 +135,6 @@ function onScroll() {
   window.requestAnimationFrame(() => {
     updateHeroScrollytelling();
     setHeaderState();
-    updateActiveNavigation();
     scrollTicking = false;
   });
 }
@@ -370,12 +374,15 @@ if (year) year.textContent = String(new Date().getFullYear());
    Gameplay Showcase Stage Controller
    ========================================================= */
 
+const gameplaySection = document.querySelector('#gameplay');
 const gameplayStage = document.querySelector('[data-gameplay-stage]');
 
 if (gameplayStage) {
   const toggleBtn = gameplayStage.querySelector('[data-gameplay-toggle]');
   const toggleLabel = gameplayStage.querySelector('[data-gameplay-toggle-label]');
   const videoEl = gameplayStage.querySelector('[data-gameplay-video]');
+  const clipButtons = [...(gameplaySection?.querySelectorAll('[data-gameplay-clip]') || [])];
+  const barTitle = gameplayStage.querySelector('[data-gameplay-bar-title]');
   let isPaused = prefersReducedMotion.matches;
 
   function applyGameplayState() {
@@ -384,7 +391,7 @@ if (gameplayStage) {
       toggleBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
       toggleBtn.setAttribute(
         'aria-label',
-        isPaused ? 'Play gameplay preview' : 'Pause gameplay preview'
+        isPaused ? 'Play gameplay video' : 'Pause gameplay video'
       );
     }
     if (toggleLabel) {
@@ -399,10 +406,153 @@ if (gameplayStage) {
     }
   }
 
+  clipButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const clipSrc = btn.getAttribute('data-gameplay-clip') || '';
+      const posterSrc = btn.getAttribute('data-gameplay-poster') || '';
+      const projName = btn.getAttribute('data-gameplay-name') || '';
+
+      clipButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (barTitle && projName) barTitle.textContent = projName;
+
+      if (videoEl instanceof HTMLVideoElement && clipSrc) {
+        videoEl.src = clipSrc;
+        if (posterSrc) videoEl.poster = posterSrc;
+        isPaused = false;
+        applyGameplayState();
+      }
+    });
+  });
+
   toggleBtn?.addEventListener('click', () => {
     isPaused = !isPaused;
     applyGameplayState();
   });
 
   applyGameplayState();
+}
+
+/* =========================================================
+   Projects Gallery Engine Filter (projects.astro)
+   ========================================================= */
+
+const galleryRoot = document.querySelector('[data-gallery-root]');
+
+if (galleryRoot) {
+  const filterButtons = [...galleryRoot.querySelectorAll('[data-gallery-filter]')];
+  const cards = [...galleryRoot.querySelectorAll('[data-gallery-card]')];
+  const countLabel = galleryRoot.querySelector('[data-gallery-count]');
+  const totalCount = cards.length;
+
+  function applyGalleryFilter(engineValue) {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cardEngine = card.getAttribute('data-engine');
+      const matches = engineValue === 'all' || cardEngine === engineValue;
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    filterButtons.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-gallery-filter') === engineValue;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Showing ${visibleCount} of ${totalCount} Unity C# builds`;
+    }
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.getAttribute('data-gallery-filter') || 'all';
+      applyGalleryFilter(value);
+    });
+  });
+}
+
+/* =========================================================
+   Interactive Career Roadmap Controller (about.astro)
+   ========================================================= */
+
+const roadmapRoot = document.querySelector('[data-roadmap-root]');
+
+if (roadmapRoot) {
+  const tabs = [...roadmapRoot.querySelectorAll('[data-roadmap-tab]')];
+  const panels = [...roadmapRoot.querySelectorAll('[data-roadmap-panel]')];
+  const prevBtn = roadmapRoot.querySelector('[data-roadmap-prev]');
+  const nextBtn = roadmapRoot.querySelector('[data-roadmap-next]');
+  const currentCounter = roadmapRoot.querySelector('[data-roadmap-current]');
+  const fillBar = roadmapRoot.querySelector('[data-roadmap-fill]');
+  const totalSteps = tabs.length;
+  let activeStep = totalSteps - 1;
+
+  function selectRoadmapStep(index, focusTab = false) {
+    activeStep = Math.max(0, Math.min(totalSteps - 1, index));
+
+    tabs.forEach((tab, idx) => {
+      const isSelected = idx === activeStep;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
+
+    panels.forEach((panel, idx) => {
+      const isSelected = idx === activeStep;
+      panel.classList.toggle('is-active', isSelected);
+      panel.hidden = !isSelected;
+    });
+
+    if (currentCounter) {
+      currentCounter.textContent = String(activeStep + 1).padStart(2, '0');
+    }
+
+    if (fillBar) {
+      const ratio = (activeStep + 1) / totalSteps;
+      fillBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (prevBtn) {
+      prevBtn.disabled = activeStep === 0;
+    }
+
+    if (nextBtn) {
+      nextBtn.disabled = activeStep === totalSteps - 1;
+    }
+
+    if (focusTab && tabs[activeStep]) {
+      tabs[activeStep].focus();
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectRoadmapStep(idx));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        selectRoadmapStep((idx + 1) % totalSteps, true);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        selectRoadmapStep((idx - 1 + totalSteps) % totalSteps, true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        selectRoadmapStep(0, true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        selectRoadmapStep(totalSteps - 1, true);
+      }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => selectRoadmapStep(activeStep - 1));
+  nextBtn?.addEventListener('click', () => selectRoadmapStep(activeStep + 1));
+
+  selectRoadmapStep(activeStep);
 }

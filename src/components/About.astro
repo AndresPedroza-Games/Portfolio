@@ -1,46 +1,6 @@
 ---
-/**
- * Para poner tu propia foto en la columna izquierda debajo de Request Resume:
- * 1. Guarda tu foto en `public/assets/` (ej. `public/assets/andres.webp` o `.jpg`)
- * 2. Cambia `profilePhotoSrc` abajo por `'./assets/andres.webp'`.
- */
 const profilePhotoSrc = './assets/profile-portrait.svg';
-
-const studentRoadmap = [
-  {
-    stage: 'YEAR 01 // FOUNDATIONS',
-    title: 'Computer Science & Core Programming',
-    focus: 'C++ · C# · Linear Algebra · Data Structures',
-    detail:
-      'Built a strong foundation in memory management, object-oriented architecture, vector math, and real-time game loops from scratch.',
-    status: 'Completed',
-  },
-  {
-    stage: 'YEAR 02 // ENGINES & PROTOTYPING',
-    title: 'Game Engines, Physics & Game Jams',
-    focus: 'Unity · Godot 4 · 2D/3D Physics · Rapid Prototyping',
-    detail:
-      'Transitioned into commercial engines, shipping playable game jam builds and designing modular state machines, tilemap tools, and vehicle controllers.',
-    status: 'Completed',
-  },
-  {
-    stage: 'YEAR 03 // ADVANCED SYSTEMS',
-    title: '3Cs Architecture, AI & Shaders',
-    focus: 'Unreal Engine 5 · GAS · Perception AI · HLSL',
-    detail:
-      'Focused on high-performance gameplay engineering: combat hitboxes, input buffering, spatial AI directors, and custom surface shaders.',
-    status: 'Completed',
-  },
-  {
-    stage: 'CURRENT // FINAL STAGE',
-    title: 'Vertical Slices & Studio Readiness',
-    focus: 'Optimization · Editor Tooling · Production Pipelines',
-    detail:
-      'Polishing 60 FPS vertical slices, building custom editor inspectors for team workflows, and preparing for studio Gameplay & Systems Programmer roles.',
-    status: 'In Progress',
-    current: true,
-  },
-];
+const cvHref = './Andres%20Pedroza%20CV%20EN.pdf';
 ---
 
 <section class="section about-section" id="about">
@@ -49,7 +9,7 @@ const studentRoadmap = [
       <aside class="dossier-card" aria-label="Developer dossier">
         <div class="dossier-card__top">
           <span translate="no">DEV DOSSIER // AP-01</span>
-          <span class="dossier-card__status">ACTIVE</span>
+          <span class="dossier-card__status">DÜSSELDORF, DE</span>
         </div>
 
         <div class="dossier-card__identity">
@@ -62,25 +22,32 @@ const studentRoadmap = [
 
         <dl class="dossier-card__specs">
           <div>
-            <dt>Discipline</dt>
-            <dd>Gameplay, 3Cs, AI &amp; Tooling</dd>
+            <dt>Location</dt>
+            <dd>Düsseldorf, Germany</dd>
           </div>
           <div>
-            <dt>Engines</dt>
-            <dd translate="no">Unreal 5 · Unity · Godot 4</dd>
+            <dt>Education</dt>
+            <dd>B.Sc. Game Design (<span translate="no">mdh</span>)</dd>
+          </div>
+          <div>
+            <dt>Core Stack</dt>
+            <dd translate="no">Unity · C# · HLSL · Astro</dd>
           </div>
           <div>
             <dt>Languages</dt>
-            <dd translate="no">C++ · C# · GDScript · HLSL</dd>
-          </div>
-          <div>
-            <dt>Approach</dt>
-            <dd>Systems-first, player-focused</dd>
+            <dd>ES (Native) · DE (C2) · EN (C1)</dd>
           </div>
         </dl>
 
         <div class="dossier-card__footer">
-          <a href="#contact" class="button button--primary button--full">Request Resume / Talk</a>
+          <a
+            href={cvHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button--primary button--full"
+          >
+            View / Download CV (PDF)
+          </a>
         </div>
       </aside>
 
@@ -97,54 +64,34 @@ const studentRoadmap = [
         </div>
         <figcaption class="profile-portrait__caption">
           <span translate="no">ID // ANDRES PEDROZA</span>
-          <span>GAME DEVELOPER</span>
+          <span>DÜSSELDORF, DE</span>
         </figcaption>
       </figure>
     </div>
 
     <div class="about-editorial" data-reveal>
-      <p class="section-kicker">PROFILE &amp; ACADEMIC JOURNEY</p>
-      <h2 class="section-title">WRITING CODE WHERE ENGINEERING MEETS PLAYER INSTINCT.</h2>
+      <p class="section-kicker">PROFILE &amp; BACKGROUND</p>
+      <h2 class="section-title">GAME DESIGN STUDENT SPECIALIZING IN PROGRAMMING.</h2>
 
       <div class="about-editorial__prose">
         <p>
-          I’m Andres Pedroza. My work sits right at the intersection of runtime engineering and game design—building
-          the locomotion, combat, camera, and AI systems that players interact with every second they hold the controller.
+          I’m Andres Pedroza, a Game Design student specializing in programming at
+          <span translate="no">Media Design Hochschule Düsseldorf</span>, originally from Caracas, Venezuela.
+          Trilingual in Spanish (native), German (C2), and English (C1), I bring an international perspective to
+          interactive design and gameplay engineering.
         </p>
         <p>
-          Whether I’m writing <span translate="no">C++</span> actors in <span translate="no">Unreal Engine 5</span>,
-          architecture in <span translate="no">Unity C#</span>, or rapid turn resolvers in
-          <span translate="no">Godot 4</span>, my goal stays the same: build clean, deterministic systems that empower
-          designers and reward players.
+          My focus is developing functional game mechanics and efficient prototypes—combining technical rigor in
+          <span translate="no">Unity</span> and <span translate="no">C#</span> with a player-first mindset across
+          3D shooters, atmospheric mysteries, reinforcement-learning AI, and arcade systems.
         </p>
-      </div>
-
-      <div class="roadmap-block">
-        <div class="roadmap-block__header">
-          <span class="section-kicker">STUDENT CAREER ROADMAP</span>
-          <span class="roadmap-block__tag" translate="no">PROGRESSION // 01 — 04</span>
-        </div>
-
-        <ol class="career-roadmap" aria-label="Student career roadmap">
-          {studentRoadmap.map((step) => (
-            <li class:list={['roadmap-step', { 'is-current': step.current }]}>
-              <div class="roadmap-step__marker" aria-hidden="true">
-                <span class="roadmap-step__dot"></span>
-              </div>
-
-              <div class="roadmap-step__card">
-                <div class="roadmap-step__topline">
-                  <span class="roadmap-step__stage" translate="no">{step.stage}</span>
-                  <span class="roadmap-step__status">{step.status}</span>
-                </div>
-
-                <h3 class="roadmap-step__title">{step.title}</h3>
-                <p class="roadmap-step__focus" translate="no">{step.focus}</p>
-                <p class="roadmap-step__detail">{step.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <p>
+          From team builds like <strong>Sundered Sky</strong> (<span translate="no">Task Force 6</span>) and
+          <strong>Vanishing Twin</strong> (<span translate="no">Team Klinikum</span>) to solo experiments and
+          web tools built with <span translate="no">Astro</span>, <span translate="no">HTML</span>,
+          <span translate="no">CSS</span>, and <span translate="no">Tailwind</span>, I care about turning ideas into
+          responsive, playable systems.
+        </p>
       </div>
     </div>
   </div>

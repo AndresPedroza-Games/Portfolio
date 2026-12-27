@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="3120" viewBox="0 0 1440 3120" fill="none">
+  <defs>
+    <linearGradient id="c2-hero-media" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D2230" />
+      <stop offset="100%" stop-color="#0C0F17" />
+    </linearGradient>
+  </defs>
+
+  <rect id="Canvas_Background" width="1440" height="3120" fill="#FFFFFF" />
+
+  <g id="01_Top_Navigation">
+    <rect x="0" y="0" width="1440" height="64" fill="#FFFFFF" fill-opacity="0.88" />
+    <line x1="0" y1="64" x2="1440" y2="64" stroke="#1D1D1F" stroke-opacity="0.08" />
+    <text x="120" y="38" fill="#1D1D1F" font-family="Inter, SF Pro Display, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.3">Andres Pedroza</text>
+    <g id="Nav_Links">
+      <text x="615" y="37" fill="#1D1D1F" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="600">Home</text>
+      <text x="692" y="37" fill="#6E6E73" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="500">Projects</text>
+      <text x="782" y="37" fill="#6E6E73" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="13" font-weight="500">Profile</text>
+    </g>
+    <g id="Nav_CTA">
+      <rect x="1196" y="18" width="124" height="28" rx="14" fill="#0071E3" />
+      <text x="1258" y="36" fill="#FFFFFF" font-family="Inter, SF Pro Text, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Download CV</text>
+    </g>
+  </g>
+
+  <g id="02_Hero_Editorial_Light">
+    <text x="720" y="188" fill="#1D1D1F" font-family="Inter, SF Pro Display, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-3" text-anchor="middle">Andres Pedroza</text>
+    <text x="720" y="238" fill="#6E6E73" font-family="Inter, SF Pro Display, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="1" text-anchor="middle">Game Developer · Unity &amp; C# · Düsseldorf</text>
+    <rect x="96" y="284" width="1248" height="560" rx="28" fill="url(#c2-hero-media)" />
+    <text x="720" y="564" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="middle">[ Vanishing Twin Hero Video — Full-Bleed Scroll Reveal ]</text>
+    <text x="720" y="596" fill="#86868B" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle">Expands smoothly to 100% viewport on scroll</text>
+  </g>
+
+  <g id="03_Gameplay_Band">
+    <rect x="0" y="920" width="1440" height="720" fill="#F5F5F7" />
+    <text x="120" y="994" fill="#0071E3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">FEATURED GAMEPLAY</text>
+    <text x="120" y="1044" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.4">Sundered Sky in motion.</text>
+    <rect x="120" y="1084" width="1200" height="492" rx="24" fill="#1D1D1F" />
+    <circle cx="720" cy="1330" r="40" fill="#FFFFFF" fill-opacity="0.16" />
+    <polygon points="712,1315 736,1330 712,1345" fill="#FFFFFF" />
+    <text x="120" y="1608" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="14">Unity · C# · 3D Aerial Combat · Switch clips: Sundered Sky / Vanishing Twin / Game AI / Tetris</text>
+  </g>
+
+  <g id="04_Projects_Gallery_Carousel">
+    <text x="120" y="1734" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">PROJECTS</text>
+    <text x="120" y="1784" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.4">Selected Unity builds.</text>
+    <text x="1196" y="1780" fill="#0071E3" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500">View Gallery &gt;</text>
+
+    <g id="Card_Vanishing_Twin">
+      <rect x="120" y="1826" width="580" height="340" rx="22" fill="#F5F5F7" stroke="#E8E8ED" />
+      <text x="410" y="2000" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="14" text-anchor="middle">[ Vanishing Twin Screenshot ]</text>
+      <text x="120" y="2204" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">Vanishing Twin</text>
+      <text x="120" y="2232" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="15">3D Atmospheric Mystery · Team Klinikum · Unity &amp; C#</text>
+    </g>
+
+    <g id="Card_Sundered_Sky">
+      <rect x="740" y="1826" width="580" height="340" rx="22" fill="#F5F5F7" stroke="#E8E8ED" />
+      <text x="1030" y="2000" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="14" text-anchor="middle">[ Sundered Sky Screenshot ]</text>
+      <text x="740" y="2204" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">Sundered Sky</text>
+      <text x="740" y="2232" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="15">3D Flight Combat · Task Force 6 · Unity &amp; C#</text>
+    </g>
+  </g>
+
+  <g id="05_Skills_Specs_Light">
+    <line x1="120" y1="2340" x2="1320" y2="2340" stroke="#E8E8ED" />
+    <text x="120" y="2394" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">LANGUAGES</text>
+    <text x="120" y="2440" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600">C# · HTML / CSS · HLSL</text>
+
+    <text x="540" y="2394" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">ENGINES &amp; 3D</text>
+    <text x="540" y="2440" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600">Unity · ML-Agents · Blender</text>
+
+    <text x="980" y="2394" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">FRAMEWORKS</text>
+    <text x="980" y="2440" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600">Astro · Tailwind · .NET</text>
+    <line x1="120" y1="2496" x2="1320" y2="2496" stroke="#E8E8ED" />
+  </g>
+
+  <g id="06_Profile_And_Footer_Light">
+    <rect x="120" y="2560" width="1200" height="410" rx="28" fill="#F5F5F7" />
+    <rect x="172" y="2612" width="240" height="306" rx="18" fill="#E8E8ED" />
+    <text x="292" y="2770" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle">[ Portrait Photo ]</text>
+
+    <text x="464" y="2654" fill="#0071E3" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">PROFILE · DÜSSELDORF, GERMANY</text>
+    <text x="464" y="2706" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1">B.Sc. Game Design (2024–2028)</text>
+    <text x="464" y="2752" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="16">Trilingual (ES / DE C2 / EN C1) · Media Design Hochschule Düsseldorf.</text>
+    <text x="464" y="2784" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="16">andresepedrozarpraxis@gmail.com  ·  +49 176 60869856</text>
+
+    <rect x="464" y="2832" width="184" height="44" rx="22" fill="#0071E3" />
+    <text x="556" y="2859" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Download CV (PDF)</text>
+    <rect x="664" y="2832" width="176" height="44" rx="22" fill="#FFFFFF" stroke="#D2D2D7" />
+    <text x="752" y="2859" fill="#1D1D1F" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle">Career Roadmap</text>
+    <text x="120" y="3054" fill="#6E6E73" font-family="Inter, Arial, sans-serif" font-size="13">© 2026 Andres Pedroza · Concept 02: Studio Paper (Apple Editorial Light)</text>
+  </g>
+</svg>

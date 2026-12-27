@@ -1,22 +1,25 @@
 ---
+interface Props {
+  currentPage?: 'home' | 'projects' | 'about';
+}
+
+const { currentPage = 'home' } = Astro.props;
+
 const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'Games', href: '#projects' },
-  { label: 'Gameplay', href: '#gameplay' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Profile', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'home', label: 'Home', href: './index.html', isPage: currentPage === 'home' },
+  { id: 'projects', label: 'Projects', href: './projects.html', isPage: currentPage === 'projects' },
+  { id: 'about', label: 'Profile', href: './about.html', isPage: currentPage === 'about' },
 ];
 ---
 
-<header class="site-header" data-header>
+<header
+  class:list={['site-header', { 'is-subpage': currentPage !== 'home' }]}
+  data-header
+  data-current-page={currentPage}
+>
   <div class="site-header__inner">
-    <a class="brand" href="#home" aria-label="Andres Pedroza — Home">
-      <span class="brand__mark" aria-hidden="true" translate="no">AP</span>
-      <span class="brand__text">
-        <strong translate="no">Andres Pedroza</strong>
-        <small>Game Developer</small>
-      </span>
+    <a class="brand" href="./index.html" aria-label="Andres Pedroza — Home">
+      <strong translate="no">Andres Pedroza</strong>
     </a>
 
     <button
@@ -33,13 +36,12 @@ const navItems = [
 
     <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav>
       <ul>
-        {navItems.map((item, index) => (
+        {navItems.map((item) => (
           <li>
             <a
               href={item.href}
-              class:list={['site-nav__link', { 'is-active': index === 0 }]}
-              data-nav-link
-              {...(index === 0 ? { 'aria-current': 'location' } : {})}
+              class:list={['site-nav__link', { 'is-active': item.isPage }]}
+              {...(item.isPage ? { 'aria-current': 'page' } : {})}
             >
               {item.label}
             </a>

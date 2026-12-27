@@ -1,0 +1,373 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const profilePhotoSrc = './assets/profile-portrait.svg';
+const cvHref = './Andres%20Pedroza%20CV%20EN.pdf';
+
+const spokenLanguages = [
+  { name: 'Spanish', level: 'Native Language' },
+  { name: 'German', level: 'C2 — Fluent' },
+  { name: 'English', level: 'C1 — Advanced' },
+];
+
+const interests = ['Soccer', 'Chess', 'Running', 'Videogames', 'Fashion', 'Photography', 'Art'];
+
+const roadmapYears = [
+  {
+    id: 'stage-1',
+    code: '2022',
+    period: 'Caracas, Venezuela // Praxis & IT',
+    title: 'Network & System Administration — Clover Venezuela',
+    status: 'Completed',
+    summary:
+      'Gained early hands-on technical praxis as a Network and System Administration Assistant at Clover Venezuela while beginning my German Abitur track at Colegio Humboldt de Caracas.',
+    subjects: [
+      'Communication Network Monitoring',
+      'Operating Systems Inventory & Auditing',
+      'Technical Infrastructure Fundamentals',
+      'STEM Foundations (Math, Physics, Chemistry)',
+    ],
+    milestones: [
+      'Monitored active communication networks across company environments at Clover Venezuela',
+      'Compiled and maintained a complete inventory of operating systems across workstations',
+      'Built strong analytical and troubleshooting habits applied directly to software engineering',
+    ],
+    projectsBuilt: ['Clover Venezuela IT Praxis'],
+    stack: ['Networking', 'OS Administration', 'IT Systems'],
+  },
+  {
+    id: 'stage-2',
+    code: '2022–2024',
+    period: 'Caracas, Venezuela // Abitur & Leadership',
+    title: 'Abitur, Science Fair 1st Place & Community Work',
+    status: 'Completed',
+    summary:
+      'Completed my German Abitur at Colegio Humboldt de Caracas while tutoring younger students in STEM subjects, winning first place at the school Science Fair, and leading local social initiatives.',
+    subjects: [
+      'German Abitur (Colegio Humboldt de Caracas)',
+      'Private Tutoring: Math, Chemistry & Physics (Grades 9–11)',
+      '1st Place — Humboldt School Science Fair (2022–2023)',
+      'Trilingual Communication (Spanish, German C2, English C1)',
+    ],
+    milestones: [
+      'Won First Place at the Colegio Humboldt de Caracas Science Fair (Grade 9–11 category)',
+      'Tutored high-school students in Math, Chemistry, and Physics throughout 2022–2024',
+      'Volunteered at “Campo Alegre” German Foundation retirement home and organized a charity football tournament & street painting event with Cuento Contigo',
+    ],
+    projectsBuilt: ['Science Fair 1st Place Project', 'Cuento Contigo & Campo Alegre Social Work'],
+    stack: ['Math & Physics', 'Leadership', 'Spanish', 'German C2', 'English C1'],
+  },
+  {
+    id: 'stage-3',
+    code: '2024–2025',
+    period: 'Düsseldorf, Germany // B.Sc. Game Design',
+    title: 'Media Design Hochschule & Core Unity C# Builds',
+    status: 'Completed',
+    summary:
+      'Relocated to Düsseldorf, Germany to pursue a Bachelor of Science in Game Design (2024–2028) at Media Design Hochschule, specializing in gameplay programming and shipping university and GameJam builds in Unity and C#.',
+    subjects: [
+      'B.Sc. Game Design — Media Design Hochschule Düsseldorf',
+      'Unity 2D & 3D Gameplay Programming in C#',
+      'Rapid Prototyping & GameJam Production',
+      '3D Flight Controllers & Arcade Game Loops',
+    ],
+    milestones: [
+      'Developed “Sundered Sky” (3D Shooter) with Team Task Force 6 in Unity & C#',
+      'Shipped “The Lost Ping” (2D Arcade) during a GameJam with Silly fish crew & Foxtrot',
+      'Built solo university arcade builds “Tetris Remastered” and “Space Battle” in Unity & C#',
+    ],
+    projectsBuilt: ['Sundered Sky', 'The Lost Ping', 'Tetris Remastered', 'Space Battle'],
+    stack: ['Unity', 'C#', 'Git', '3D & 2D Gameplay'],
+  },
+  {
+    id: 'stage-4',
+    code: '2025–2028',
+    period: 'Düsseldorf, Germany // Current Stage',
+    title: 'Gameplay Specialization, AI Systems & Interactive Web',
+    status: 'In Progress',
+    current: true,
+    summary:
+      'Advancing through my B.Sc. Game Design degree with deeper focus on 3D interactive systems, reinforcement-learning Game AI, shaders, 3D modeling, and modern front-end development.',
+    subjects: [
+      'First-Person 3D Systems & Diegetic UI',
+      'Unity ML-Agents & Autonomous Game AI',
+      'HLSL Shaders & Blender Basics',
+      'Web Development (HTML, CSS, Tailwind, Astro)',
+    ],
+    milestones: [
+      'Co-developed “Vanishing Twin” with Team Klinikum (8-person multidisciplinary team) in Unity & C#',
+      'Engineered the “Game AI — Striker Agent” soccer reinforcement-learning simulation with Unity ML-Agents',
+      'Built and shipped this interactive developer portfolio using Astro, HTML, CSS, and JavaScript',
+    ],
+    projectsBuilt: ['Vanishing Twin (Team Klinikum)', 'Game AI — Striker Agent', 'Developer Portfolio'],
+    stack: ['Unity', 'C#', 'ML-Agents', 'HLSL', 'Blender', 'Astro', 'Tailwind'],
+  },
+];
+---
+
+<BaseLayout
+  title="Profile — Andres Pedroza"
+  description="Academic journey, praxis experience, languages, and interactive Unity C# career roadmap of Andres Pedroza in Düsseldorf, Germany."
+>
+  <SiteHeader currentPage="about" />
+
+  <main id="main" class="subpage-main">
+    <section class="subpage-hero">
+      <div class="site-container">
+        <a href="./index.html" class="subpage-back">← Home</a>
+        <h1 class="subpage-title">Profile</h1>
+      </div>
+    </section>
+
+    <section class="section about-section" aria-label="Developer biography and dossier">
+      <div class="site-container about-layout">
+        <div class="about-aside" data-reveal>
+          <aside class="dossier-card" aria-label="Developer dossier">
+            <div class="dossier-card__top">
+              <span translate="no">ANDRES PEDROZA</span>
+              <span class="dossier-card__status">Düsseldorf, DE</span>
+            </div>
+
+            <dl class="dossier-card__specs">
+              <div>
+                <dt>Location</dt>
+                <dd>Düsseldorf, Germany</dd>
+              </div>
+              <div>
+                <dt>Origin</dt>
+                <dd>Caracas, Venezuela</dd>
+              </div>
+              <div>
+                <dt>Degree</dt>
+                <dd>B.Sc. Game Design (2024–2028)</dd>
+              </div>
+              <div>
+                <dt>Core Stack</dt>
+                <dd translate="no">Unity · C# · HLSL · Astro</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+4917660869856" translate="no">+49 176 60869856</a></dd>
+              </div>
+            </dl>
+
+            <div class="dossier-card__footer">
+              <a
+                href={cvHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button button--primary button--full"
+              >
+                Download CV (PDF)
+              </a>
+            </div>
+          </aside>
+
+          <figure class="profile-portrait">
+            <div class="profile-portrait__frame">
+              <img
+                src={profilePhotoSrc}
+                alt="Portrait of Andres Pedroza"
+                width="760"
+                height="880"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </figure>
+        </div>
+
+        <div class="about-editorial" data-reveal>
+          <p class="section-label">BACKGROUND</p>
+
+          <div class="about-editorial__prose">
+            <p>
+              I’m Andres Pedroza, a Game Design student specializing in programming at
+              <span translate="no">Media Design Hochschule Düsseldorf</span> (2024–2028), originally from Caracas,
+              Venezuela. Trilingual in Spanish (native), German (C2), and English (C1), I bring an international
+              perspective to interactive design and gameplay engineering.
+            </p>
+            <p>
+              I build functional game mechanics and efficient prototypes in <span translate="no">Unity</span> with
+              <span translate="no">C#</span>—from 3D shooters (<strong>Sundered Sky</strong>) and atmospheric mysteries
+              (<strong>Vanishing Twin</strong>) to reinforcement-learning agents (<strong>Game AI</strong>) and 2D
+              arcade builds (<strong>Tetris Remastered</strong>, <strong>The Lost Ping</strong>, <strong>Space Battle</strong>).
+            </p>
+          </div>
+
+          <div class="profile-extras">
+            <div class="profile-extra-box">
+              <span class="profile-extra-box__label">LANGUAGES</span>
+              <ul class="profile-languages">
+                {spokenLanguages.map((lang) => (
+                  <li>
+                    <strong>{lang.name}</strong>
+                    <span translate="no">{lang.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="profile-extra-box">
+              <span class="profile-extra-box__label">AWARD &amp; RECOGNITION</span>
+              <div class="profile-award">
+                <strong>First Place at Science Fair</strong>
+                <p>Colegio Humboldt de Caracas · Category Grade 9–11 (2022–2023)</p>
+              </div>
+            </div>
+
+            <div class="profile-extra-box profile-extra-box--wide">
+              <span class="profile-extra-box__label">HOBBIES &amp; INTERESTS</span>
+              <ul class="tag-list" aria-label="Hobbies and interests">
+                {interests.map((interest) => (
+                  <li>{interest}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="section interactive-roadmap-section"
+      id="roadmap"
+      data-roadmap-root
+      aria-labelledby="roadmap-heading"
+    >
+      <div class="site-container">
+        <header class="roadmap-hero" data-reveal>
+          <h2 class="section-label" id="roadmap-heading">CAREER &amp; STUDY ROADMAP</h2>
+
+          <div class="roadmap-nav-controls">
+            <button
+              type="button"
+              class="carousel-btn"
+              data-roadmap-prev
+              aria-label="Previous career stage"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
+            </button>
+            <span class="roadmap-nav-counter" translate="no">
+              <strong data-roadmap-current>04</strong> / 0{roadmapYears.length}
+            </span>
+            <button
+              type="button"
+              class="carousel-btn"
+              data-roadmap-next
+              aria-label="Next career stage"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="roadmap-track-wrap" data-reveal>
+          <div class="roadmap-track-line" aria-hidden="true">
+            <div class="roadmap-track-line__fill" data-roadmap-fill style="transform: scaleX(1);"></div>
+          </div>
+
+          <div class="roadmap-nodes" role="tablist" aria-label="Select career stage">
+            {roadmapYears.map((year, idx) => {
+              const isDefaultActive = idx === roadmapYears.length - 1;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`roadmap-tab-${year.id}`}
+                  aria-controls={`roadmap-panel-${year.id}`}
+                  aria-selected={isDefaultActive ? 'true' : 'false'}
+                  tabindex={isDefaultActive ? 0 : -1}
+                  class:list={['roadmap-node-btn', { 'is-active': isDefaultActive }]}
+                  data-roadmap-tab={idx}
+                >
+                  <span class="roadmap-node-btn__dot" aria-hidden="true"></span>
+                  <span class="roadmap-node-btn__code" translate="no">{year.code}</span>
+                  <span class="roadmap-node-btn__period">{year.period}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="roadmap-panels" data-reveal>
+          {roadmapYears.map((year, idx) => {
+            const isDefaultActive = idx === roadmapYears.length - 1;
+            return (
+              <article
+                id={`roadmap-panel-${year.id}`}
+                role="tabpanel"
+                aria-labelledby={`roadmap-tab-${year.id}`}
+                class:list={['roadmap-detail-panel', { 'is-active': isDefaultActive }]}
+                data-roadmap-panel={idx}
+                hidden={!isDefaultActive}
+              >
+                <div class="roadmap-detail-panel__head">
+                  <div>
+                    <span class="roadmap-detail-panel__period" translate="no">
+                      {year.code} · {year.period}
+                    </span>
+                    <h3 class="roadmap-detail-panel__title">{year.title}</h3>
+                  </div>
+                  <span class:list={['roadmap-detail-panel__badge', { 'is-current': year.current }]}>
+                    {year.status}
+                  </span>
+                </div>
+
+                <p class="roadmap-detail-panel__summary">{year.summary}</p>
+
+                <div class="roadmap-detail-panel__grid">
+                  <div class="roadmap-detail-box">
+                    <h4>Education &amp; Focus Areas</h4>
+                    <ul>
+                      {year.subjects.map((sub) => (
+                        <li>{sub}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="roadmap-detail-box">
+                    <h4>Key Milestones &amp; Experience</h4>
+                    <ul>
+                      {year.milestones.map((ms) => (
+                        <li>{ms}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="roadmap-detail-panel__footer">
+                  <div>
+                    <span class="roadmap-detail-panel__label">PROJECTS &amp; ACTIVITIES</span>
+                    <ul class="tag-list">
+                      {year.projectsBuilt.map((proj) => (
+                        <li>{proj}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <span class="roadmap-detail-panel__label">SKILLS &amp; TOOLS</span>
+                    <ul class="tag-list">
+                      {year.stack.map((tech) => (
+                        <li translate="no">{tech}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
