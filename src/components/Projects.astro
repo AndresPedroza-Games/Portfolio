@@ -4,20 +4,31 @@ import { projectsData as projects } from '../data/projects';
 ---
 
 <section
-  class="section projects"
+  class="relative overflow-hidden border-t border-grid bg-canvas py-[clamp(64px,7.5vw,108px)]"
   id="projects"
   aria-roledescription="carousel"
   aria-label="Selected games and gameplay prototypes"
   data-carousel-root
 >
-  <div class="site-container">
-    <header class="projects-header" data-reveal>
-      <h2 class="section-label">SELECTED WORK</h2>
-      <a href="./projects.html" class="section-link">All Projects →</a>
+  <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
+    <header class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-grid pb-4" data-reveal>
+      <h2 class="font-mono text-[0.78rem] font-medium tracking-[0.14em] text-signal uppercase">
+        SELECTED WORK
+      </h2>
+      <a
+        href="./projects.html"
+        class="font-mono text-[0.78rem] font-medium tracking-[0.1em] text-ink uppercase transition-colors duration-150 ease-apple hover:text-signal"
+      >
+        All Projects →
+      </a>
     </header>
 
-    <div class="carousel-toolbar" data-reveal>
-      <div class="carousel-tabs" role="tablist" aria-label="Choose project slide">
+    <div class="mb-7 flex flex-wrap items-center justify-between gap-4" data-reveal>
+      <div
+        class="flex w-full flex-nowrap divide-x divide-grid overflow-x-auto border border-grid sm:w-auto sm:flex-wrap sm:overflow-visible"
+        role="tablist"
+        aria-label="Choose project slide"
+      >
         {projects.map((project, index) => (
           <button
             type="button"
@@ -26,41 +37,47 @@ import { projectsData as projects } from '../data/projects';
             aria-controls={`slide-${project.id}`}
             aria-selected={index === 0 ? 'true' : 'false'}
             tabindex={index === 0 ? 0 : -1}
-            class:list={['carousel-tab', { 'is-active': index === 0 }]}
+            class:list={[
+              'inline-flex shrink-0 cursor-pointer items-center gap-2.5 bg-canvas px-4 py-2.5 font-mono text-[0.78rem] font-medium text-muted transition-[background-color,color] duration-150 ease-apple hover:text-ink',
+              '[&.is-active]:bg-ink [&.is-active]:font-semibold [&.is-active]:text-black',
+              { 'is-active': index === 0 },
+            ]}
             data-carousel-tab={index}
           >
-            <span class="carousel-tab__index" translate="no">{project.index}</span>
-            <span class="carousel-tab__title">{project.title}</span>
+            <span class="tabular-nums opacity-70" translate="no">
+              {project.index}
+            </span>
+            <span>{project.title}</span>
           </button>
         ))}
       </div>
 
-      <div class="carousel-controls">
-        <div class="carousel-counter" aria-hidden="true" translate="no">
-          <span data-carousel-current>01</span>
-          <span class="carousel-counter__sep">/</span>
+      <div class="ml-auto flex items-center gap-4">
+        <div class="font-mono text-[0.82rem] tabular-nums text-muted" aria-hidden="true" translate="no">
+          <span class="font-semibold text-ink" data-carousel-current>01</span>
+          <span class="mx-1">/</span>
           <span>0{projects.length}</span>
         </div>
 
-        <div class="carousel-buttons">
+        <div class="flex divide-x divide-grid border border-grid">
           <button
             type="button"
-            class="carousel-btn"
+            class="grid h-10 w-10 cursor-pointer place-items-center bg-canvas text-ink transition-[background-color,color] duration-150 ease-apple hover:not-disabled:bg-ink hover:not-disabled:text-black disabled:cursor-not-allowed disabled:opacity-30"
             aria-label="Previous project"
             data-carousel-prev
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
+            <svg class="h-[18px] w-[18px] fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" d="M15 6l-6 6 6 6" />
             </svg>
           </button>
           <button
             type="button"
-            class="carousel-btn"
+            class="grid h-10 w-10 cursor-pointer place-items-center bg-canvas text-ink transition-[background-color,color] duration-150 ease-apple hover:not-disabled:bg-ink hover:not-disabled:text-black disabled:cursor-not-allowed disabled:opacity-30"
             aria-label="Next project"
             data-carousel-next
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6l6 6-6 6" />
+            <svg class="h-[18px] w-[18px] fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" d="M9 6l6 6-6 6" />
             </svg>
           </button>
         </div>
@@ -68,9 +85,9 @@ import { projectsData as projects } from '../data/projects';
     </div>
   </div>
 
-  <div class="carousel-viewport-wrap">
+  <div class="relative w-full">
     <div
-      class="carousel-track"
+      class="no-scrollbar grid cursor-grab auto-cols-[88vw] grid-flow-col gap-[clamp(18px,2.2vw,28px)] overflow-x-auto overscroll-x-contain scroll-smooth pt-1 pb-5 snap-x snap-mandatory px-[max(24px,calc((100vw-1240px)/2))] md:auto-cols-[min(84vw,980px)] [&.is-dragging]:cursor-grabbing [&.is-dragging]:snap-none [&.is-dragging]:scroll-auto [&.is-dragging]:select-none"
       data-carousel-track
       tabindex="0"
       aria-label="Projects spotlight track"
@@ -81,10 +98,14 @@ import { projectsData as projects } from '../data/projects';
     </div>
   </div>
 
-  <div class="site-container">
-    <div class="carousel-footer">
-      <div class="carousel-progress" aria-hidden="true">
-        <div class="carousel-progress__bar" data-carousel-progress style="transform: scaleX(0.25);"></div>
+  <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
+    <div class="mt-4">
+      <div class="h-0.5 w-full overflow-hidden bg-grid" aria-hidden="true">
+        <div
+          class="h-full w-full origin-left bg-signal transition-transform duration-200 ease-apple"
+          data-carousel-progress
+          style="transform: scaleX(0.25);"
+        ></div>
       </div>
       <p class="sr-only" aria-live="polite" data-carousel-status>
         Showing project 1 of {projects.length}: {projects[0].title}

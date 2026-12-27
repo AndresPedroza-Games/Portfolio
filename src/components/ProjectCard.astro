@@ -16,14 +16,18 @@ const { project, index, total } = Astro.props;
   aria-labelledby={`tab-${project.id}`}
   aria-roledescription="slide"
   aria-label={`${index + 1} of ${total}: ${project.title}`}
-  class:list={['spotlight-slide', { 'is-active': index === 0 }]}
+  class:list={[
+    'group relative snap-start border border-grid bg-canvas opacity-45 transition-[opacity,border-color] duration-250 ease-apple',
+    '[&.is-active]:border-grid-strong [&.is-active]:opacity-100',
+    { 'is-active': index === 0 },
+  ]}
   data-carousel-slide={index}
   data-project-title={project.title}
 >
-  <div class="spotlight-slide__frame">
-    <div class="spotlight-slide__media">
+  <div class="grid min-h-[440px] grid-cols-1 lg:grid-cols-[1.18fr_1fr]">
+    <div class="relative min-h-[260px] overflow-hidden border-b border-grid bg-canvas lg:min-h-[300px] lg:border-r lg:border-b-0">
       <img
-        class="spotlight-slide__img"
+        class="h-full w-full object-cover transition-transform duration-400 ease-apple group-[.is-active]:group-hover:scale-[1.02]"
         src={project.mainImage}
         alt={`${project.title} screenshot`}
         width="1280"
@@ -33,35 +37,46 @@ const { project, index, total } = Astro.props;
       />
     </div>
 
-    <div class="spotlight-slide__content">
+    <div class="flex flex-col justify-between gap-6 bg-canvas p-[clamp(24px,3vw,36px)]">
       <div>
-        <div class="spotlight-slide__meta">
-          <span class="spotlight-slide__category" translate="no">
-            {project.index} · {project.engine} &amp; {project.language} · {project.year}
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-grid pb-3 font-mono text-[0.72rem] tracking-[0.08em] uppercase">
+          <span class="font-medium text-signal" translate="no">
+            {project.index} · {project.engine} / {project.language} · {project.year}
           </span>
-          <span class="spotlight-slide__role">{project.role}</span>
+          <span class="text-muted">{project.role}</span>
         </div>
 
-        <h3 class="spotlight-slide__title">{project.title}</h3>
-        <p class="spotlight-slide__description">{project.description}</p>
+        <h3 class="mb-3 font-display text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.04] font-bold tracking-[-0.025em] text-ink uppercase">
+          {project.title}
+        </h3>
+        <p class="mb-5 text-[0.95rem] leading-[1.6] text-muted-hi">{project.description}</p>
 
-        <div class="spotlight-slide__arch">
-          <span class="spotlight-slide__arch-label">SYSTEM ARCHITECTURE</span>
-          <p>{project.architecture}</p>
+        <div class="border-l-2 border-signal pl-4">
+          <span class="mb-1 block font-mono text-[0.68rem] tracking-[0.12em] text-muted uppercase">
+            SYSTEM ARCHITECTURE
+          </span>
+          <p class="text-[0.86rem] font-medium text-ink">{project.architecture}</p>
         </div>
       </div>
 
-      <div class="spotlight-slide__bottom">
-        <ul class="tag-list" aria-label={`Technologies used in ${project.title}`}>
-          {project.tags.map((tag) => <li translate="no">{tag}</li>)}
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-grid pt-4">
+        <ul class="flex flex-wrap gap-2" aria-label={`Technologies used in ${project.title}`}>
+          {project.tags.map((tag) => (
+            <li
+              class="border border-grid px-2.5 py-1 font-mono text-[0.72rem] text-muted-hi"
+              translate="no"
+            >
+              {tag}
+            </li>
+          ))}
         </ul>
 
         <a
           href={`./projects.html#project-${project.id}`}
-          class="button button--ink button--sm"
+          class="inline-flex min-h-10 items-center justify-center bg-ink px-4 py-2 font-mono text-[0.76rem] font-semibold tracking-[0.08em] text-black uppercase transition-colors duration-150 ease-apple hover:bg-signal"
           aria-label={`Inspect ${project.title} in full gallery`}
         >
-          Inspect Build
+          Inspect →
         </a>
       </div>
     </div>

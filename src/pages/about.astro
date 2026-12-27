@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const profilePhotoSrc = './assets/profile-portrait.svg';
+const profilePhotoSrc = './assets/andres-pedroza.jpg';
 const cvHref = './Andres%20Pedroza%20CV%20EN.pdf';
 
 const spokenLanguages = [
@@ -113,167 +113,208 @@ const roadmapYears = [
 >
   <SiteHeader currentPage="about" />
 
-  <main id="main" class="subpage-main">
-    <section class="subpage-hero">
-      <div class="site-container">
-        <a href="./index.html" class="subpage-back">← Home</a>
-        <h1 class="subpage-title">Profile</h1>
+  <main id="main" class="pt-16">
+    <section class="border-b border-grid bg-canvas pt-[clamp(44px,5vw,72px)] pb-[clamp(24px,3vw,36px)]">
+      <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
+        <a
+          href="./index.html"
+          class="mb-3.5 inline-flex items-center gap-1.5 font-mono text-[0.76rem] font-medium tracking-[0.1em] text-signal uppercase hover:underline"
+        >
+          ← Home
+        </a>
+        <h1 class="font-display text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.03em] text-ink uppercase">
+          Profile
+        </h1>
       </div>
     </section>
 
-    <section class="section about-section" aria-label="Developer biography and dossier">
-      <div class="site-container about-layout">
-        <div class="about-aside" data-reveal>
-          <aside class="dossier-card" aria-label="Developer dossier">
-            <div class="dossier-card__top">
-              <span translate="no">ANDRES PEDROZA</span>
-              <span class="dossier-card__status">Düsseldorf, DE</span>
-            </div>
-
-            <dl class="dossier-card__specs">
-              <div>
-                <dt>Location</dt>
-                <dd>Düsseldorf, Germany</dd>
-              </div>
-              <div>
-                <dt>Origin</dt>
-                <dd>Caracas, Venezuela</dd>
-              </div>
-              <div>
-                <dt>Degree</dt>
-                <dd>B.Sc. Game Design (2024–2028)</dd>
-              </div>
-              <div>
-                <dt>Core Stack</dt>
-                <dd translate="no">Unity · C# · HLSL · Blender</dd>
-              </div>
-              <div>
-                <dt>Phone</dt>
-                <dd><a href="tel:+4917660869856" translate="no">+49 176 60869856</a></dd>
-              </div>
-            </dl>
-
-            <div class="dossier-card__footer">
-              <a
-                href={cvHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="button button--primary button--full"
-              >
-                Download CV (PDF)
-              </a>
-            </div>
-          </aside>
-
-          <figure class="profile-portrait">
-            <div class="profile-portrait__frame">
+    <section class="bg-canvas py-[clamp(48px,6vw,84px)]" aria-label="Developer biography and dossier">
+      <div class="mx-auto grid w-[min(calc(100%-32px),1240px)] grid-cols-1 items-start gap-[clamp(32px,5vw,56px)] sm:w-[min(calc(100%-48px),1240px)] lg:grid-cols-[340px_1fr]">
+        <!-- Left Column: Flush Portrait + Frameless Hairline Spec List -->
+        <div class="grid gap-6" data-reveal>
+          <figure class="overflow-hidden border border-grid bg-canvas">
+            <div class="aspect-[4/4.6]">
               <img
+                class="h-full w-full object-cover object-[50%_22%]"
                 src={profilePhotoSrc}
                 alt="Portrait of Andres Pedroza"
-                width="760"
-                height="880"
+                width="1000"
+                height="1500"
                 loading="lazy"
                 decoding="async"
               />
             </div>
           </figure>
+
+          <aside aria-label="Developer dossier">
+            <div class="mb-2 flex items-center justify-between font-mono text-[0.74rem] tracking-[0.1em] uppercase">
+              <span class="font-semibold text-ink" translate="no">ANDRES PEDROZA</span>
+              <span class="text-signal">DÜSSELDORF, DE</span>
+            </div>
+
+            <dl class="divide-y divide-grid border-y border-grid text-[0.86rem]">
+              <div class="flex justify-between gap-3 py-3">
+                <dt class="font-mono text-xs text-muted uppercase">Location</dt>
+                <dd class="text-right font-semibold text-ink">Düsseldorf, Germany</dd>
+              </div>
+              <div class="flex justify-between gap-3 py-3">
+                <dt class="font-mono text-xs text-muted uppercase">Origin</dt>
+                <dd class="text-right font-semibold text-ink">Caracas, Venezuela</dd>
+              </div>
+              <div class="flex justify-between gap-3 py-3">
+                <dt class="font-mono text-xs text-muted uppercase">Degree</dt>
+                <dd class="text-right font-semibold text-ink">B.Sc. Game Design (2024–2028)</dd>
+              </div>
+              <div class="flex justify-between gap-3 py-3">
+                <dt class="font-mono text-xs text-muted uppercase">Core Stack</dt>
+                <dd class="text-right font-semibold text-ink" translate="no">Unity · C# · HLSL · Blender</dd>
+              </div>
+              <div class="flex justify-between gap-3 py-3">
+                <dt class="font-mono text-xs text-muted uppercase">Phone</dt>
+                <dd class="text-right font-semibold text-ink">
+                  <a class="transition-colors duration-150 ease-apple hover:text-signal" href="tel:+4917660869856" translate="no">
+                    +49 176 60869856
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <a
+              href={cvHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex min-h-11 w-full items-center justify-center bg-signal px-5 py-2.5 font-mono text-[0.78rem] font-semibold tracking-[0.08em] text-black uppercase transition-colors duration-150 ease-apple hover:bg-signal-hi"
+            >
+              Download CV (PDF)
+            </a>
+          </aside>
         </div>
 
-        <div class="about-editorial" data-reveal>
-          <p class="section-label">BACKGROUND</p>
+        <!-- Right Column: Architectural Seamless 1px Grid directly on Pure Black -->
+        <div class="grid grid-cols-1 border border-grid bg-canvas sm:grid-cols-2" data-reveal>
+          <div class="border-b border-grid p-6 sm:col-span-2 sm:p-8">
+            <span class="mb-4 block font-mono text-[0.74rem] font-medium tracking-[0.14em] text-signal uppercase">
+              BACKGROUND
+            </span>
 
-          <div class="about-editorial__prose">
-            <p>
-              I’m Andres Pedroza, a Game Design student specializing in programming at
-              <span translate="no">Media Design Hochschule Düsseldorf</span> (2024–2028), originally from Caracas,
-              Venezuela. Trilingual in Spanish (native), German (C2), and English (C1), I bring an international
-              perspective to interactive design and gameplay engineering.
-            </p>
-            <p>
-              I build functional game mechanics and efficient prototypes in <span translate="no">Unity</span> with
-              <span translate="no">C#</span>—from 3D shooters (<strong>Sundered Sky</strong>) and atmospheric mysteries
-              (<strong>Vanishing Twin</strong>) to reinforcement-learning agents (<strong>Game AI</strong>) and 2D
-              arcade builds (<strong>Tetris Remastered</strong>, <strong>The Lost Ping</strong>, <strong>Space Battle</strong>).
-            </p>
+            <div class="grid w-full gap-4 text-[1.02rem] leading-[1.68] text-muted-hi">
+              <p>
+                I’m Andres Pedroza, a Game Design student specializing in programming at
+                <span translate="no">Media Design Hochschule Düsseldorf</span> (2024–2028), originally from Caracas,
+                Venezuela. Trilingual in Spanish (native), German (C2), and English (C1), I bring an international
+                perspective to interactive design and gameplay engineering.
+              </p>
+              <p>
+                I build functional game mechanics and efficient prototypes in <span translate="no">Unity</span> with
+                <span translate="no">C#</span>—from 3D shooters (<strong>Sundered Sky</strong>) and atmospheric mysteries
+                (<strong>Vanishing Twin</strong>) to reinforcement-learning agents (<strong>Game AI</strong>) and 2D
+                arcade builds (<strong>Tetris Remastered</strong>, <strong>The Lost Ping</strong>, <strong>Space Battle</strong>).
+              </p>
+            </div>
           </div>
 
-          <div class="profile-extras">
-            <div class="profile-extra-box">
-              <span class="profile-extra-box__label">LANGUAGES</span>
-              <ul class="profile-languages">
-                {spokenLanguages.map((lang) => (
-                  <li>
-                    <strong>{lang.name}</strong>
-                    <span translate="no">{lang.level}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div class="border-b border-grid p-6 sm:border-r sm:p-7">
+            <span class="mb-4 block font-mono text-[0.74rem] font-medium tracking-[0.14em] text-signal uppercase">
+              LANGUAGES
+            </span>
+            <ul class="divide-y divide-grid">
+              {spokenLanguages.map((lang) => (
+                <li class="flex items-baseline justify-between gap-3 py-2.5 text-[0.92rem] first:pt-0 last:pb-0">
+                  <strong class="text-ink">{lang.name}</strong>
+                  <span class="font-mono text-[0.78rem] text-muted" translate="no">{lang.level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div class="profile-extra-box">
-              <span class="profile-extra-box__label">AWARD &amp; RECOGNITION</span>
-              <div class="profile-award">
-                <strong>First Place at Science Fair</strong>
-                <p>Colegio Humboldt de Caracas · Category Grade 9–11 (2022–2023)</p>
-              </div>
+          <div class="border-b border-grid p-6 sm:p-7">
+            <span class="mb-4 block font-mono text-[0.74rem] font-medium tracking-[0.14em] text-signal uppercase">
+              AWARD &amp; RECOGNITION
+            </span>
+            <div>
+              <strong class="mb-1.5 block font-display text-[1.12rem] font-bold text-ink uppercase">
+                First Place at Science Fair
+              </strong>
+              <p class="text-[0.9rem] leading-relaxed text-muted-hi">
+                Colegio Humboldt de Caracas · Category Grade 9–11 (2022–2023)
+              </p>
             </div>
+          </div>
 
-            <div class="profile-extra-box profile-extra-box--wide">
-              <span class="profile-extra-box__label">HOBBIES &amp; INTERESTS</span>
-              <ul class="tag-list" aria-label="Hobbies and interests">
-                {interests.map((interest) => (
-                  <li>{interest}</li>
-                ))}
-              </ul>
-            </div>
+          <div class="p-6 sm:col-span-2 sm:p-7">
+            <span class="mb-4 block font-mono text-[0.74rem] font-medium tracking-[0.14em] text-signal uppercase">
+              HOBBIES &amp; INTERESTS
+            </span>
+            <ul class="flex flex-wrap gap-2" aria-label="Hobbies and interests">
+              {interests.map((interest) => (
+                <li class="border border-grid px-3 py-1 font-mono text-[0.74rem] text-muted-hi uppercase">
+                  {interest}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <section
-      class="section interactive-roadmap-section"
+      class="border-t border-grid bg-canvas py-[clamp(64px,7.5vw,108px)]"
       id="roadmap"
       data-roadmap-root
       aria-labelledby="roadmap-heading"
     >
-      <div class="site-container">
-        <header class="roadmap-hero" data-reveal>
-          <h2 class="section-label" id="roadmap-heading">CAREER &amp; STUDY ROADMAP</h2>
+      <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
+        <header class="mb-7 flex flex-wrap items-center justify-between gap-5 border-b border-grid pb-4" data-reveal>
+          <h2
+            class="font-mono text-[0.78rem] font-medium tracking-[0.14em] text-signal uppercase"
+            id="roadmap-heading"
+          >
+            CAREER &amp; STUDY ROADMAP
+          </h2>
 
-          <div class="roadmap-nav-controls">
-            <button
-              type="button"
-              class="carousel-btn"
-              data-roadmap-prev
-              aria-label="Previous career stage"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 6l-6 6 6 6" />
-              </svg>
-            </button>
-            <span class="roadmap-nav-counter" translate="no">
-              <strong data-roadmap-current>04</strong> / 0{roadmapYears.length}
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-[0.84rem] tabular-nums text-muted" translate="no">
+              <strong class="text-ink" data-roadmap-current>04</strong> / 0{roadmapYears.length}
             </span>
-            <button
-              type="button"
-              class="carousel-btn"
-              data-roadmap-next
-              aria-label="Next career stage"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" />
-              </svg>
-            </button>
+            <div class="flex divide-x divide-grid border border-grid">
+              <button
+                type="button"
+                class="grid h-10 w-10 cursor-pointer place-items-center bg-canvas text-ink transition-[background-color,color] duration-150 ease-apple hover:not-disabled:bg-ink hover:not-disabled:text-black disabled:cursor-not-allowed disabled:opacity-30"
+                data-roadmap-prev
+                aria-label="Previous career stage"
+              >
+                <svg class="h-[18px] w-[18px] fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="square" d="M15 6l-6 6 6 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="grid h-10 w-10 cursor-pointer place-items-center bg-canvas text-ink transition-[background-color,color] duration-150 ease-apple hover:not-disabled:bg-ink hover:not-disabled:text-black disabled:cursor-not-allowed disabled:opacity-30"
+                data-roadmap-next
+                aria-label="Next career stage"
+              >
+                <svg class="h-[18px] w-[18px] fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="square" d="M9 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
           </div>
         </header>
 
-        <div class="roadmap-track-wrap" data-reveal>
-          <div class="roadmap-track-line" aria-hidden="true">
-            <div class="roadmap-track-line__fill" data-roadmap-fill style="transform: scaleX(1);"></div>
+        <div class="mb-0" data-reveal>
+          <div class="mb-5 h-0.5 w-full overflow-hidden bg-grid" aria-hidden="true">
+            <div
+              class="h-full w-full origin-left bg-signal transition-transform duration-200 ease-apple"
+              data-roadmap-fill
+              style="transform: scaleX(1);"
+            ></div>
           </div>
 
-          <div class="roadmap-nodes" role="tablist" aria-label="Select career stage">
+          <div
+            class="grid grid-cols-1 divide-y divide-grid border border-grid sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
+            role="tablist"
+            aria-label="Select career stage"
+          >
             {roadmapYears.map((year, idx) => {
               const isDefaultActive = idx === roadmapYears.length - 1;
               return (
@@ -284,19 +325,29 @@ const roadmapYears = [
                   aria-controls={`roadmap-panel-${year.id}`}
                   aria-selected={isDefaultActive ? 'true' : 'false'}
                   tabindex={isDefaultActive ? 0 : -1}
-                  class:list={['roadmap-node-btn', { 'is-active': isDefaultActive }]}
+                  class:list={[
+                    'group flex cursor-pointer flex-col items-start gap-1.5 bg-canvas px-5 py-5 text-left transition-[background-color,color] duration-150 ease-apple hover:bg-white/[0.04]',
+                    '[&.is-active]:bg-signal [&.is-active]:text-black',
+                    { 'is-active': isDefaultActive },
+                  ]}
                   data-roadmap-tab={idx}
                 >
-                  <span class="roadmap-node-btn__dot" aria-hidden="true"></span>
-                  <span class="roadmap-node-btn__code" translate="no">{year.code}</span>
-                  <span class="roadmap-node-btn__period">{year.period}</span>
+                  <span
+                    class="font-mono text-[0.76rem] font-semibold tracking-[0.08em] text-signal group-[.is-active]:text-black"
+                    translate="no"
+                  >
+                    {year.code}
+                  </span>
+                  <span class="text-[0.88rem] font-semibold text-ink group-[.is-active]:text-black">
+                    {year.period}
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div class="roadmap-panels" data-reveal>
+        <div data-reveal>
           {roadmapYears.map((year, idx) => {
             const isDefaultActive = idx === roadmapYears.length - 1;
             return (
@@ -304,59 +355,92 @@ const roadmapYears = [
                 id={`roadmap-panel-${year.id}`}
                 role="tabpanel"
                 aria-labelledby={`roadmap-tab-${year.id}`}
-                class:list={['roadmap-detail-panel', { 'is-active': isDefaultActive }]}
+                class:list={[
+                  'border-x border-b border-grid bg-canvas p-[clamp(24px,3.6vw,44px)] [&[hidden]]:hidden',
+                  { 'is-active': isDefaultActive },
+                ]}
                 data-roadmap-panel={idx}
                 hidden={!isDefaultActive}
               >
-                <div class="roadmap-detail-panel__head">
+                <div class="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-grid pb-5">
                   <div>
-                    <span class="roadmap-detail-panel__period" translate="no">
-                      {year.code} · {year.period}
+                    <span class="mb-1.5 block font-mono text-[0.76rem] tracking-[0.08em] text-signal uppercase" translate="no">
+                      {year.code} // {year.period}
                     </span>
-                    <h3 class="roadmap-detail-panel__title">{year.title}</h3>
+                    <h3 class="font-display text-[clamp(1.5rem,2.5vw,2.15rem)] leading-[1.1] font-bold tracking-[-0.02em] text-ink uppercase">
+                      {year.title}
+                    </h3>
                   </div>
-                  <span class:list={['roadmap-detail-panel__badge', { 'is-current': year.current }]}>
+                  <span
+                    class:list={[
+                      'border px-3 py-1 font-mono text-[0.72rem] tracking-[0.08em] uppercase',
+                      year.current
+                        ? 'border-signal bg-signal font-semibold text-black'
+                        : 'border-grid text-muted-hi',
+                    ]}
+                  >
                     {year.status}
                   </span>
                 </div>
 
-                <p class="roadmap-detail-panel__summary">{year.summary}</p>
+                <p class="mb-7 max-w-[74ch] text-base leading-relaxed text-muted-hi">{year.summary}</p>
 
-                <div class="roadmap-detail-panel__grid">
-                  <div class="roadmap-detail-box">
-                    <h4>Education &amp; Focus Areas</h4>
-                    <ul>
+                <div class="mb-7 grid grid-cols-1 divide-y divide-grid border border-grid lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+                  <div class="p-6">
+                    <h4 class="mb-3.5 font-mono text-[0.74rem] tracking-[0.12em] text-signal uppercase">
+                      Education &amp; Focus Areas
+                    </h4>
+                    <ul class="grid gap-2.5">
                       {year.subjects.map((sub) => (
-                        <li>{sub}</li>
+                        <li class="flex items-baseline gap-2.5 text-[0.92rem] text-ink">
+                          <span class="h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden="true"></span>
+                          <span>{sub}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div class="roadmap-detail-box">
-                    <h4>Key Milestones &amp; Experience</h4>
-                    <ul>
+                  <div class="p-6">
+                    <h4 class="mb-3.5 font-mono text-[0.74rem] tracking-[0.12em] text-signal uppercase">
+                      Key Milestones &amp; Experience
+                    </h4>
+                    <ul class="grid gap-2.5">
                       {year.milestones.map((ms) => (
-                        <li>{ms}</li>
+                        <li class="flex items-baseline gap-2.5 text-[0.92rem] text-ink">
+                          <span class="h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden="true"></span>
+                          <span>{ms}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
                 </div>
 
-                <div class="roadmap-detail-panel__footer">
+                <div class="flex flex-wrap justify-between gap-6 border-t border-grid pt-6">
                   <div>
-                    <span class="roadmap-detail-panel__label">PROJECTS &amp; ACTIVITIES</span>
-                    <ul class="tag-list">
+                    <span class="mb-2.5 block font-mono text-[0.7rem] tracking-[0.12em] text-muted uppercase">
+                      PROJECTS &amp; ACTIVITIES
+                    </span>
+                    <ul class="flex flex-wrap gap-2">
                       {year.projectsBuilt.map((proj) => (
-                        <li>{proj}</li>
+                        <li class="border border-grid px-3 py-1 font-mono text-[0.74rem] text-muted-hi">
+                          {proj}
+                        </li>
                       ))}
                     </ul>
                   </div>
 
                   <div>
-                    <span class="roadmap-detail-panel__label">SKILLS &amp; TOOLS</span>
-                    <ul class="tag-list">
+                    <span class="mb-2.5 block font-mono text-[0.7rem] tracking-[0.12em] text-muted uppercase">
+                      SKILLS &amp; TOOLS
+                    </span>
+                    <ul class="flex flex-wrap gap-2">
                       {year.stack.map((tech) => (
-                        <li translate="no">{tech}</li>
+                        <li
+                          class="border border-grid px-3 py-1 font-mono text-[0.74rem] text-muted-hi"
+                          translate="no"
+                        >
+                          {tech}
+                        </li>
                       ))}
                     </ul>
                   </div>

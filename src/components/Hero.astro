@@ -6,12 +6,23 @@ const heroMedia = {
 };
 ---
 
-<section class="hero" id="home" data-hero-scroll aria-label="Introduction">
-  <div class="hero__sticky">
-    <div class="hero__media" data-hero-media aria-hidden="true">
+<section
+  class="relative h-[220vh] bg-canvas"
+  id="home"
+  data-hero-scroll
+  aria-label="Introduction"
+  style="--hero-media-scale: 1; --hero-media-opacity: 1; --hero-text-opacity: 1; --hero-text-scale: 1; --hero-text-y: 0px; --hero-cue-opacity: 1;"
+>
+  <div class="sticky top-0 grid h-[100dvh] w-full place-items-center overflow-hidden bg-canvas">
+    <div
+      class="absolute inset-0 z-[1] origin-center bg-black will-change-[transform,opacity]"
+      data-hero-media
+      aria-hidden="true"
+      style="opacity: var(--hero-media-opacity); transform: scale(var(--hero-media-scale));"
+    >
       {heroMedia.type === 'video' ? (
         <video
-          class="hero__video"
+          class="pointer-events-none h-full w-full select-none object-cover object-center"
           src={heroMedia.src}
           poster={heroMedia.poster}
           autoplay
@@ -21,7 +32,7 @@ const heroMedia = {
         ></video>
       ) : (
         <img
-          class="hero__image"
+          class="pointer-events-none h-full w-full select-none object-cover object-center"
           src={heroMedia.src}
           alt=""
           width="1920"
@@ -30,16 +41,35 @@ const heroMedia = {
           decoding="async"
         />
       )}
-      <div class="hero__vignette"></div>
+      <div
+        class="pointer-events-none absolute inset-0"
+        style="background: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.58) 80%, rgba(0, 0, 0, 0.78) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 28%, transparent 72%, rgba(0, 0, 0, 0.55) 100%);"
+      ></div>
     </div>
 
-    <div class="hero__centerpiece" data-hero-text>
-      <h1 class="hero__name" translate="no">ANDRES PEDROZA</h1>
-      <p class="hero__role">GAME DEVELOPER</p>
+    <div
+      class="relative z-[2] origin-center px-6 text-center will-change-[transform,opacity]"
+      data-hero-text
+      style="opacity: var(--hero-text-opacity); transform: translate3d(0, var(--hero-text-y), 0) scale(var(--hero-text-scale));"
+    >
+      <h1
+        class="font-display text-[clamp(3.2rem,9.5vw,8.2rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-ink uppercase drop-shadow-[0_16px_48px_rgba(0,0,0,0.55)]"
+        translate="no"
+      >
+        ANDRES PEDROZA
+      </h1>
+      <p class="mt-[clamp(12px,1.8vw,20px)] pl-[0.36em] font-mono text-[clamp(0.84rem,1.4vw,1.15rem)] font-medium tracking-[0.36em] text-[#60a5fa] uppercase drop-shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
+        GAME DEVELOPER
+      </p>
     </div>
 
-    <div class="hero__scroll-indicator" data-hero-cue aria-hidden="true">
-      <span class="hero__scroll-line"></span>
+    <div
+      class="pointer-events-none absolute bottom-7 left-1/2 z-[2] -translate-x-1/2"
+      data-hero-cue
+      aria-hidden="true"
+      style="opacity: var(--hero-cue-opacity);"
+    >
+      <span class="block h-11 w-0.5 bg-gradient-to-b from-white to-transparent"></span>
     </div>
   </div>
 </section>

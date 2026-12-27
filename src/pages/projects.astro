@@ -19,22 +19,33 @@ const categoryFilters = [
 >
   <SiteHeader currentPage="projects" />
 
-  <main id="main" class="subpage-main">
-    <section class="subpage-hero">
-      <div class="site-container">
-        <a href="./index.html" class="subpage-back">← Home</a>
-        <h1 class="subpage-title">Projects</h1>
+  <main id="main" class="pt-16">
+    <section class="border-b border-grid bg-canvas pt-[clamp(44px,5vw,72px)] pb-[clamp(24px,3vw,36px)]">
+      <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
+        <a
+          href="./index.html"
+          class="mb-3.5 inline-flex items-center gap-1.5 font-mono text-[0.76rem] font-medium tracking-[0.1em] text-signal uppercase hover:underline"
+        >
+          ← Home
+        </a>
+        <h1 class="font-display text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.03em] text-ink uppercase">
+          Projects
+        </h1>
       </div>
     </section>
 
-    <section class="section gallery-section" data-gallery-root aria-label="Projects gallery">
-      <div class="site-container">
-        <div class="gallery-toolbar" data-reveal>
-          <div class="gallery-filters" role="toolbar" aria-label="Filter projects by category">
+    <section class="bg-canvas pt-8 pb-[clamp(64px,7.5vw,108px)]" data-gallery-root aria-label="Projects gallery">
+      <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
+        <div class="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-grid pb-6" data-reveal>
+          <div class="flex flex-wrap divide-x divide-grid border border-grid" role="toolbar" aria-label="Filter projects by category">
             {categoryFilters.map((filter, idx) => (
               <button
                 type="button"
-                class:list={['gallery-filter-btn', { 'is-active': idx === 0 }]}
+                class:list={[
+                  'cursor-pointer bg-canvas px-4 py-2.5 font-mono text-[0.76rem] font-medium text-muted uppercase transition-[background-color,color] duration-150 ease-apple hover:text-ink',
+                  '[&.is-active]:bg-ink [&.is-active]:font-semibold [&.is-active]:text-black',
+                  { 'is-active': idx === 0 },
+                ]}
                 data-gallery-filter={filter.value}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
               >
@@ -43,23 +54,23 @@ const categoryFilters = [
             ))}
           </div>
 
-          <p class="gallery-count" aria-live="polite" data-gallery-count translate="no">
+          <p class="font-mono text-[0.78rem] tabular-nums text-muted" aria-live="polite" data-gallery-count translate="no">
             Showing {projects.length} of {projects.length} Unity C# builds
           </p>
         </div>
 
-        <div class="gallery-grid">
+        <div class="grid grid-cols-1 gap-12">
           {projects.map((project) => (
             <article
               id={`project-${project.id}`}
-              class="gallery-card"
+              class="flex flex-col border border-grid bg-canvas transition-[border-color] duration-150 ease-apple hover:border-grid-strong [&[hidden]]:hidden"
               data-gallery-card
               data-engine={project.filterGroup}
             >
-              <div class="gallery-card__top">
-                <div class="gallery-card__media">
+              <div class="grid grid-cols-1 items-stretch lg:grid-cols-[1.18fr_1fr]">
+                <div class="relative grid place-items-center overflow-hidden border-b border-grid bg-canvas lg:border-r lg:border-b-0">
                   <img
-                    class="gallery-card__img"
+                    class="h-full w-full object-contain"
                     src={project.mainImage}
                     alt={`${project.title} main build screenshot`}
                     width="1280"
@@ -69,33 +80,47 @@ const categoryFilters = [
                   />
                 </div>
 
-                <div class="gallery-card__body">
+                <div class="flex flex-col justify-between p-[clamp(24px,3vw,38px)]">
                   <div>
-                    <div class="gallery-card__meta">
-                      <span class="spotlight-slide__category" translate="no">
-                        {project.index} · {project.engine} &amp; {project.language} · {project.year}
+                    <div class="mb-4 flex flex-wrap justify-between gap-2 border-b border-grid pb-3 font-mono text-[0.72rem] tracking-[0.08em] uppercase">
+                      <span class="font-medium text-signal" translate="no">
+                        {project.index} · {project.engine} / {project.language} · {project.year}
                       </span>
-                      <span class="spotlight-slide__role">{project.role}</span>
+                      <span class="text-muted">{project.role}</span>
                     </div>
 
-                    <h2 class="gallery-card__title">{project.title}</h2>
-                    <p class="gallery-card__description">{project.description}</p>
+                    <h2 class="mb-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] leading-[1.05] font-bold tracking-[-0.025em] text-ink uppercase">
+                      {project.title}
+                    </h2>
+                    <p class="mb-5 text-[0.95rem] leading-[1.6] text-muted-hi">{project.description}</p>
 
-                    <div class="spotlight-slide__arch">
-                      <span class="spotlight-slide__arch-label">SYSTEM ARCHITECTURE</span>
-                      <p>{project.architecture}</p>
+                    <div class="mb-5 border-l-2 border-signal pl-4">
+                      <span class="mb-1 block font-mono text-[0.68rem] tracking-[0.12em] text-muted uppercase">
+                        SYSTEM ARCHITECTURE
+                      </span>
+                      <p class="text-[0.86rem] font-medium text-ink">{project.architecture}</p>
                     </div>
 
-                    <ul class="gallery-card__highlights" aria-label={`Engineering highlights for ${project.title}`}>
+                    <ul class="my-5 grid gap-2" aria-label={`Engineering highlights for ${project.title}`}>
                       {project.highlights.map((item) => (
-                        <li>{item}</li>
+                        <li class="flex items-baseline gap-2.5 text-[0.88rem] text-muted-hi">
+                          <span class="h-1.5 w-1.5 shrink-0 -translate-y-px bg-signal" aria-hidden="true"></span>
+                          <span>{item}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div class="gallery-card__footer">
-                    <ul class="tag-list" aria-label={`Technologies used in ${project.title}`}>
-                      {project.tags.map((tag) => <li translate="no">{tag}</li>)}
+                  <div class="mt-auto border-t border-grid pt-4">
+                    <ul class="flex flex-wrap gap-2" aria-label={`Technologies used in ${project.title}`}>
+                      {project.tags.map((tag) => (
+                        <li
+                          class="border border-grid px-2.5 py-1 font-mono text-[0.72rem] text-muted-hi"
+                          translate="no"
+                        >
+                          {tag}
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -103,14 +128,18 @@ const categoryFilters = [
 
               <div
                 class:list={[
-                  'gallery-card__showcase',
-                  { 'gallery-card__showcase--single': !project.secondaryImage },
+                  'grid gap-6 border-t border-grid bg-canvas p-[clamp(22px,2.8vw,34px)]',
+                  project.secondaryImage
+                    ? 'grid-cols-1 lg:grid-cols-2'
+                    : 'grid-cols-[minmax(0,860px)] justify-center',
                 ]}
               >
-                <div class="gallery-card__video-box">
-                  <span class="spotlight-slide__arch-label">GAMEPLAY CAPTURE</span>
+                <div class="flex flex-col gap-2.5">
+                  <span class="block font-mono text-[0.68rem] tracking-[0.12em] text-muted uppercase">
+                    GAMEPLAY CAPTURE
+                  </span>
                   <video
-                    class="gallery-card__video"
+                    class="aspect-video h-auto w-full border border-grid bg-canvas object-contain"
                     src={project.gameplayVideo}
                     poster={project.mainImage}
                     controls
@@ -120,9 +149,12 @@ const categoryFilters = [
                 </div>
 
                 {project.secondaryImage && (
-                  <div class="gallery-card__secondary-img">
-                    <span class="spotlight-slide__arch-label">ADDITIONAL CAPTURE / CREDITS</span>
+                  <div class="flex flex-col gap-2.5">
+                    <span class="block font-mono text-[0.68rem] tracking-[0.12em] text-muted uppercase">
+                      ADDITIONAL CAPTURE / CREDITS
+                    </span>
                     <img
+                      class="aspect-video h-auto w-full border border-grid bg-canvas object-contain"
                       src={project.secondaryImage}
                       alt={`${project.title} secondary screenshot or credits`}
                       width="1280"

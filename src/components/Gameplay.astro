@@ -4,18 +4,31 @@ import { projectsData } from '../data/projects';
 const featuredProject = projectsData[1];
 ---
 
-<section class="section gameplay-section" id="gameplay" aria-labelledby="gameplay-heading">
-  <div class="site-container">
-    <header class="gameplay-header" data-reveal>
-      <h2 class="section-label" id="gameplay-heading">FEATURED GAMEPLAY</h2>
+<section
+  class="relative border-t border-grid bg-canvas py-[clamp(64px,7.5vw,108px)]"
+  id="gameplay"
+  aria-labelledby="gameplay-heading"
+>
+  <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
+    <header class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-grid pb-4" data-reveal>
+      <h2
+        class="font-mono text-[0.78rem] font-medium tracking-[0.14em] text-signal uppercase"
+        id="gameplay-heading"
+      >
+        FEATURED GAMEPLAY
+      </h2>
 
-      <div class="gameplay-stage__selector" role="tablist" aria-label="Select gameplay video">
+      <div class="flex flex-wrap divide-x divide-grid border border-grid" role="tablist" aria-label="Select gameplay video">
         {projectsData.map((proj, idx) => (
           <button
             type="button"
             role="tab"
             aria-selected={idx === 1 ? 'true' : 'false'}
-            class:list={['gameplay-clip-btn', { 'is-active': idx === 1 }]}
+            class:list={[
+              'cursor-pointer bg-canvas px-4 py-2 font-mono text-[0.76rem] font-medium text-muted transition-[background-color,color] duration-150 ease-apple hover:text-ink',
+              '[&.is-active]:bg-ink [&.is-active]:font-semibold [&.is-active]:text-black',
+              { 'is-active': idx === 1 },
+            ]}
             data-gameplay-clip={proj.gameplayVideo}
             data-gameplay-poster={proj.mainImage}
             data-gameplay-name={proj.title}
@@ -27,10 +40,10 @@ const featuredProject = projectsData[1];
       </div>
     </header>
 
-    <div class="gameplay-stage" data-gameplay-stage data-reveal>
-      <div class="gameplay-stage__viewport">
+    <div class="border border-grid bg-canvas" data-gameplay-stage data-reveal>
+      <div class="relative aspect-video w-full overflow-hidden bg-canvas">
         <video
-          class="gameplay-stage__video"
+          class="h-full w-full object-contain"
           src={featuredProject.gameplayVideo}
           poster={featuredProject.mainImage}
           autoplay
@@ -42,17 +55,17 @@ const featuredProject = projectsData[1];
         ></video>
       </div>
 
-      <div class="gameplay-stage__bar">
-        <div class="gameplay-stage__info">
-          <span class="gameplay-stage__dot" aria-hidden="true"></span>
+      <div class="flex items-center justify-between gap-4 border-t border-grid bg-canvas px-5 py-3.5">
+        <div class="flex items-center gap-3 font-mono text-[0.78rem] text-muted">
+          <span class="h-2 w-2 bg-signal" aria-hidden="true"></span>
           <span>
-            In-engine capture — <strong data-gameplay-bar-title>{featuredProject.title}</strong> (<span translate="no">Unity · C#</span>)
+            IN-ENGINE CAPTURE // <strong class="text-ink" data-gameplay-bar-title>{featuredProject.title}</strong> (<span translate="no">Unity · C#</span>)
           </span>
         </div>
 
         <button
           type="button"
-          class="gameplay-stage__toggle"
+          class="cursor-pointer border border-grid px-4 py-1.5 font-mono text-[0.74rem] font-semibold tracking-[0.08em] text-ink uppercase transition-[background-color,color,border-color] duration-150 ease-apple hover:border-signal hover:bg-signal hover:text-black"
           data-gameplay-toggle
           aria-pressed="false"
           aria-label="Pause gameplay video"

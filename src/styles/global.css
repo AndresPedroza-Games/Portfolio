@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Global Theme Tokens — Swiss Frameless × Studio Grid
+   ========================================================= */
+
+@theme {
+  --color-canvas: #000000;
+  --color-ink: #f5f5f7;
+  --color-muted: #8a8a93;
+  --color-muted-hi: #c4c4cc;
+  --color-signal: #2997ff;
+  --color-signal-hi: #54adff;
+  --color-grid: #26262a;
+  --color-grid-strong: #46464e;
+
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   Global Base, Scrollbar & Motion Rules
+   ========================================================= */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    min-width: 320px;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgba(41, 151, 255, 0.14);
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: #000000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Custom Architectural Browser Scrollbar (0px Sharp) */
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-signal) var(--color-canvas);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+  border-left: 1px solid var(--color-grid);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-signal);
+  border: 2px solid var(--color-canvas);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-signal-hi);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-canvas);
+}
+
+/* JS-driven Reveal & Carousel Scrollbar Hide */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-apple), transform 420ms var(--ease-apple);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  [data-carousel-track] {
+    scroll-behavior: auto !important;
+  }
+
+  [data-hero-scroll] {
+    height: 100dvh !important;
+  }
+
+  [data-hero-media],
+  [data-hero-text],
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

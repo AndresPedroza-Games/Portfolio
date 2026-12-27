@@ -1,4 +1,6 @@
 ---
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description: string;
@@ -29,14 +31,42 @@ const { title, description } = Astro.props;
       crossorigin
     />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./assets/styles.css" />
     <title>{title}</title>
+    <style is:inline>
+      @font-face {
+        font-family: 'Archivo';
+        font-style: normal;
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        font-display: swap;
+        src: url('./assets/fonts/archivo-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url('./assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+      }
+    </style>
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a
+      class="fixed top-3 left-3 z-[300] -translate-y-[160%] bg-signal px-4 py-2 font-mono text-xs font-semibold tracking-wider text-black uppercase transition-transform duration-200 ease-apple focus:translate-y-0"
+      href="#main"
+    >
+      Skip to content
+    </a>
     <slot />
     <script is:inline src="./assets/main.js" defer></script>
   </body>

@@ -13,34 +13,55 @@ const navItems = [
 ---
 
 <header
-  class:list={['site-header', { 'is-subpage': currentPage !== 'home' }]}
+  class:list={[
+    'fixed inset-x-0 top-0 z-[120] h-16 border-b border-transparent bg-transparent text-ink transition-[background-color,border-color] duration-200 ease-apple',
+    '[&.is-scrolled]:border-grid [&.is-scrolled]:bg-canvas',
+    '[&.is-subpage]:border-grid [&.is-subpage]:bg-canvas',
+    { 'is-subpage': currentPage !== 'home' },
+  ]}
   data-header
   data-current-page={currentPage}
 >
-  <div class="site-header__inner">
-    <a class="brand" href="./index.html" aria-label="Andres Pedroza — Home">
-      <strong translate="no">Andres Pedroza</strong>
+  <div class="mx-auto flex h-full w-[min(calc(100%-32px),1240px)] items-center justify-between gap-6 sm:w-[min(calc(100%-48px),1240px)]">
+    <a class="touch-manipulation" href="./index.html" aria-label="Andres Pedroza — Home">
+      <strong class="font-display text-sm font-bold tracking-[0.06em] uppercase" translate="no">
+        Andres Pedroza
+      </strong>
     </a>
 
     <button
-      class="nav-toggle"
+      class="inline-flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[5px] border border-grid text-ink md:hidden"
       type="button"
       aria-expanded="false"
       aria-controls="site-nav"
       aria-label="Open navigation"
       data-nav-toggle
     >
-      <span></span>
-      <span></span>
+      <span class="block h-[1.5px] w-4 bg-current"></span>
+      <span class="block h-[1.5px] w-4 bg-current"></span>
     </button>
 
-    <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav>
-      <ul>
+    <nav
+      class:list={[
+        'fixed inset-x-0 top-16 flex -translate-y-[120%] flex-col items-stretch border-b border-grid bg-canvas text-ink opacity-0 pointer-events-none transition-[transform,opacity] duration-200 ease-apple',
+        '[&.is-open]:pointer-events-auto [&.is-open]:translate-y-0 [&.is-open]:opacity-100',
+        'md:static md:h-full md:translate-y-0 md:flex-row md:items-center md:gap-0 md:border-0 md:bg-transparent md:opacity-100 md:pointer-events-auto',
+      ]}
+      id="site-nav"
+      aria-label="Primary navigation"
+      data-nav
+    >
+      <ul class="flex flex-col items-stretch divide-y divide-grid md:h-full md:flex-row md:items-stretch md:divide-x md:divide-y-0 md:border-x md:border-grid">
         {navItems.map((item) => (
-          <li>
+          <li class="flex">
             <a
               href={item.href}
-              class:list={['site-nav__link', { 'is-active': item.isPage }]}
+              class:list={[
+                'inline-flex w-full items-center px-6 py-3.5 font-mono text-[0.76rem] font-medium tracking-[0.12em] uppercase transition-[background-color,color] duration-150 ease-apple md:w-auto md:py-0',
+                item.isPage
+                  ? 'bg-ink font-semibold text-black'
+                  : 'text-muted hover:text-ink',
+              ]}
               {...(item.isPage ? { 'aria-current': 'page' } : {})}
             >
               {item.label}
@@ -48,7 +69,12 @@ const navItems = [
           </li>
         ))}
       </ul>
-      <a class="header-cta" href="#contact">Available for roles</a>
+      <a
+        class="inline-flex items-center justify-center bg-signal px-5 py-3.5 font-mono text-[0.76rem] font-semibold tracking-[0.1em] text-black uppercase transition-[background-color] duration-150 ease-apple hover:bg-signal-hi md:h-full md:py-0"
+        href="#contact"
+      >
+        Available for roles
+      </a>
     </nav>
   </div>
 </header>
