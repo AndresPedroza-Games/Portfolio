@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const profilePhotoSrc = './assets/andres-pedroza.jpg';
-const cvHref = './Andres%20Pedroza%20CV%20EN.pdf';
+const cvHref = './Andres%20Pedroza%20CV%20DE%202.pdf';
 
 const spokenLanguages = [
   { name: 'Spanish', level: 'Native Language' },
@@ -18,7 +18,7 @@ const roadmapYears = [
   {
     id: 'stage-1',
     code: '2022',
-    period: 'Caracas, Venezuela // Praxis & IT',
+    period: 'Caracas // Praxis & IT',
     title: 'Network & System Administration — Clover Venezuela',
     status: 'Completed',
     summary:
@@ -27,7 +27,6 @@ const roadmapYears = [
       'Communication Network Monitoring',
       'Operating Systems Inventory & Auditing',
       'Technical Infrastructure Fundamentals',
-      'STEM Foundations (Math, Physics, Chemistry)',
     ],
     milestones: [
       'Monitored active communication networks across company environments at Clover Venezuela',
@@ -40,11 +39,11 @@ const roadmapYears = [
   {
     id: 'stage-2',
     code: '2022–2024',
-    period: 'Caracas, Venezuela // Abitur & Leadership',
+    period: 'Caracas // Abitur & Awards',
     title: 'Abitur, Science Fair 1st Place & Community Work',
     status: 'Completed',
     summary:
-      'Completed my German Abitur at Colegio Humboldt de Caracas while tutoring younger students in STEM subjects, winning first place at the school Science Fair, and leading local social initiatives.',
+      'Completed my German Abitur at Colegio Humboldt de Caracas while tutoring younger students in Math, Physics, and Chemistry, winning first place at the school Science Fair, and leading local social initiatives.',
     subjects: [
       'German Abitur (Colegio Humboldt de Caracas)',
       'Private Tutoring: Math, Chemistry & Physics (Grades 9–11)',
@@ -62,54 +61,76 @@ const roadmapYears = [
   {
     id: 'stage-3',
     code: '2024–2025',
-    period: 'Düsseldorf, Germany // B.Sc. Game Design',
-    title: 'Media Design Hochschule & Core Unity C# Builds',
+    period: 'Düsseldorf // B.Sc. Game Design',
+    title: 'Media Design Hochschule & Core Unity Builds',
     status: 'Completed',
     summary:
-      'Relocated to Düsseldorf, Germany to pursue a Bachelor of Science in Game Design (2024–2028) at Media Design Hochschule, specializing in gameplay programming and shipping university and GameJam builds in Unity and C#.',
+      'Relocated to Düsseldorf, Germany to pursue a Bachelor of Science in Game Design (2024–2028) at Media Design Hochschule, specializing in gameplay programming and shipping university builds in Unity and C#.',
     subjects: [
       'B.Sc. Game Design — Media Design Hochschule Düsseldorf',
       'Unity 2D & 3D Gameplay Programming in C#',
-      'Rapid Prototyping & GameJam Production',
-      '3D Flight Controllers & Arcade Game Loops',
+      '3D Flight Physics & Arcade Game Loops',
+      'Team Production & Git Workflows',
     ],
     milestones: [
       'Developed “Sundered Sky” (3D Shooter) with Team Task Force 6 in Unity & C#',
-      'Shipped “The Lost Ping” (2D Arcade) during a GameJam with Silly fish crew & Foxtrot',
-      'Built solo university arcade builds “Tetris Remastered” and “Space Battle” in Unity & C#',
+      'Built solo university 2D arcade build “Tetris Remastered” with custom ability systems in Unity & C#',
+      'Shipped rapid playable prototypes focused on responsive controls and crisp feedback',
     ],
-    projectsBuilt: ['Sundered Sky', 'The Lost Ping', 'Tetris Remastered', 'Space Battle'],
+    projectsBuilt: ['Sundered Sky (Task Force 6)', 'Tetris Remastered'],
     stack: ['Unity', 'C#', 'Git', '3D & 2D Gameplay'],
   },
   {
     id: 'stage-4',
-    code: '2025–2028',
-    period: 'Düsseldorf, Germany // Current Stage',
-    title: 'Gameplay Specialization, AI Systems & 3D Production',
-    status: 'In Progress',
-    current: true,
+    code: '2026',
+    period: 'Düsseldorf // 3D Systems & AI',
+    title: '3D Puzzle Systems & Autonomous ML-Agents AI',
+    status: 'Completed',
     summary:
-      'Advancing through my B.Sc. Game Design degree with deeper focus on 3D interactive systems, reinforcement-learning Game AI, shaders, and 3D prototyping in Unity and C#.',
+      'Expanded into larger multidisciplinary 3D puzzle production and reinforcement-learning AI in Unity, combining first-person interaction architecture with neural-network agent training.',
     subjects: [
-      'First-Person 3D Systems & Diegetic UI',
-      'Unity ML-Agents & Autonomous Game AI',
-      'HLSL Shaders & Blender Basics',
-      'Performance Profiling & 3C Game Feel',
+      'First-Person 3D Puzzle & Interaction Systems',
+      'Unity ML-Agents & Reinforcement Learning',
+      'HLSL Shaders & Blender 3D Basics',
+      'Diegetic UI & State Serialization',
     ],
     milestones: [
-      'Co-developed “Vanishing Twin” with Team Klinikum (8-person multidisciplinary team) in Unity & C#',
-      'Engineered the “Game AI — Striker Agent” soccer reinforcement-learning simulation with Unity ML-Agents',
-      'Designed modular C# state machines, camera rigs, and interaction pipelines tuned for 60 FPS gameplay',
+      'Co-developed “Vanishing Twin” (3D Puzzle) with Team Klinikum (8-person team) in Unity & C#',
+      'Engineered “Game AI: Striker Agent” (2D ML-Agent) training autonomous soccer agents with Unity ML-Agents',
+      'Refined modular C# state machines and performance tuning at 60 FPS',
     ],
-    projectsBuilt: ['Vanishing Twin (Team Klinikum)', 'Game AI — Striker Agent'],
-    stack: ['Unity', 'C#', 'ML-Agents', 'HLSL', 'Blender', '.NET'],
+    projectsBuilt: ['Vanishing Twin (Team Klinikum)', 'Game AI: Striker Agent'],
+    stack: ['Unity', 'C#', 'ML-Agents', 'HLSL', 'Blender'],
+  },
+  {
+    id: 'stage-5',
+    code: '2026–Present',
+    period: 'Wiesbaden // Omeelia GmbH',
+    title: 'UI/UX Design Intern — Omeelia GmbH',
+    status: 'Current Stage',
+    current: true,
+    summary:
+      'Currently completing my industry internship at Omeelia GmbH in Wiesbaden, designing and implementing UI/UX systems, HUDs, dialog overlays, and UX flows while building the 3D Adventure “Through Your Eyes” in Unreal Engine and C++.',
+    subjects: [
+      'UI/UX Conception & Implementation for Games & Software',
+      'HUDs, Dialog-Overlays & Player UX-Flows',
+      'Unreal Engine & C++ Gameplay Integration',
+      'Studio Production Pipelines (Omeelia GmbH)',
+    ],
+    milestones: [
+      'Working on “Through Your Eyes” (3D Adventure) with Team Omeelia GmbH using Unreal Engine + C++',
+      'Designing and iteratively improving in-game HUDs, dialog overlays, and end-to-end UX flows',
+      'Bridging UI/UX clarity with real-time gameplay implementation across Unity and Unreal Engine',
+    ],
+    projectsBuilt: ['Through Your Eyes (Omeelia GmbH)'],
+    stack: ['Unreal Engine', 'C++', 'UI/UX Design', 'HUDs & Overlays', 'Unity', 'C#'],
   },
 ];
 ---
 
 <BaseLayout
   title="Profile — Andres Pedroza"
-  description="Academic journey, praxis experience, languages, and interactive Unity C# career roadmap of Andres Pedroza in Düsseldorf, Germany."
+  description="Academic journey, Omeelia GmbH internship, languages, and interactive career roadmap of Andres Pedroza in Germany."
 >
   <SiteHeader currentPage="about" />
 
@@ -154,8 +175,12 @@ const roadmapYears = [
 
             <dl class="divide-y divide-grid border-y border-grid text-[0.86rem]">
               <div class="flex justify-between gap-3 py-3">
+                <dt class="font-mono text-xs text-muted uppercase">Internship</dt>
+                <dd class="text-right font-semibold text-ink">UI/UX · Omeelia GmbH</dd>
+              </div>
+              <div class="flex justify-between gap-3 py-3">
                 <dt class="font-mono text-xs text-muted uppercase">Location</dt>
-                <dd class="text-right font-semibold text-ink">Düsseldorf, Germany</dd>
+                <dd class="text-right font-semibold text-ink">Düsseldorf / Wiesbaden, DE</dd>
               </div>
               <div class="flex justify-between gap-3 py-3">
                 <dt class="font-mono text-xs text-muted uppercase">Origin</dt>
@@ -167,7 +192,7 @@ const roadmapYears = [
               </div>
               <div class="flex justify-between gap-3 py-3">
                 <dt class="font-mono text-xs text-muted uppercase">Core Stack</dt>
-                <dd class="text-right font-semibold text-ink" translate="no">Unity · C# · HLSL · Blender</dd>
+                <dd class="text-right font-semibold text-ink" translate="no">Unity · Unreal · C# · C++ · HLSL</dd>
               </div>
               <div class="flex justify-between gap-3 py-3">
                 <dt class="font-mono text-xs text-muted uppercase">Phone</dt>
@@ -205,10 +230,12 @@ const roadmapYears = [
                 perspective to interactive design and gameplay engineering.
               </p>
               <p>
-                I build functional game mechanics and efficient prototypes in <span translate="no">Unity</span> with
-                <span translate="no">C#</span>—from 3D shooters (<strong>Sundered Sky</strong>) and atmospheric mysteries
-                (<strong>Vanishing Twin</strong>) to reinforcement-learning agents (<strong>Game AI</strong>) and 2D
-                arcade builds (<strong>Tetris Remastered</strong>, <strong>The Lost Ping</strong>, <strong>Space Battle</strong>).
+                I am currently a <strong>UI/UX Design Intern at Omeelia GmbH</strong> (Wiesbaden, Germany), crafting
+                HUDs, dialog overlays, UX flows, and gameplay features for the 3D adventure
+                <strong>Through Your Eyes</strong> in <span translate="no">Unreal Engine</span> and
+                <span translate="no">C++</span>—alongside my <span translate="no">Unity</span> &amp;
+                <span translate="no">C#</span> builds (<strong>Vanishing Twin</strong>, <strong>Game AI: Striker Agent</strong>,
+                <strong>Sundered Sky</strong>, and <strong>Tetris Remastered</strong>).
               </p>
             </div>
           </div>
@@ -274,7 +301,7 @@ const roadmapYears = [
 
           <div class="flex items-center gap-4">
             <span class="font-mono text-[0.84rem] tabular-nums text-muted" translate="no">
-              <strong class="text-ink" data-roadmap-current>04</strong> / 0{roadmapYears.length}
+              <strong class="text-ink" data-roadmap-current>05</strong> / 0{roadmapYears.length}
             </span>
             <div class="flex divide-x divide-grid border border-grid">
               <button
@@ -311,7 +338,7 @@ const roadmapYears = [
           </div>
 
           <div
-            class="grid grid-cols-1 divide-y divide-grid border border-grid sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
+            class="grid grid-cols-1 divide-y divide-grid border border-grid sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-5"
             role="tablist"
             aria-label="Select career stage"
           >
@@ -326,19 +353,19 @@ const roadmapYears = [
                   aria-selected={isDefaultActive ? 'true' : 'false'}
                   tabindex={isDefaultActive ? 0 : -1}
                   class:list={[
-                    'group flex cursor-pointer flex-col items-start gap-1.5 bg-canvas px-5 py-5 text-left transition-[background-color,color] duration-150 ease-apple hover:bg-white/[0.04]',
+                    'group flex cursor-pointer flex-col items-start gap-1.5 bg-canvas px-4 py-5 text-left transition-[background-color,color] duration-150 ease-apple hover:bg-white/[0.04]',
                     '[&.is-active]:bg-signal [&.is-active]:text-black',
                     { 'is-active': isDefaultActive },
                   ]}
                   data-roadmap-tab={idx}
                 >
                   <span
-                    class="font-mono text-[0.76rem] font-semibold tracking-[0.08em] text-signal group-[.is-active]:text-black"
+                    class="font-mono text-[0.74rem] font-semibold tracking-[0.08em] text-signal group-[.is-active]:text-black"
                     translate="no"
                   >
                     {year.code}
                   </span>
-                  <span class="text-[0.88rem] font-semibold text-ink group-[.is-active]:text-black">
+                  <span class="text-[0.84rem] font-semibold text-ink group-[.is-active]:text-black">
                     {year.period}
                   </span>
                 </button>

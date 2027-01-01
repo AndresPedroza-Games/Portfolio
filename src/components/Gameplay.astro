@@ -1,7 +1,12 @@
 ---
 import { projectsData } from '../data/projects';
 
-const featuredProject = projectsData[1];
+const playableVideos = projectsData.filter((p) => Boolean(p.gameplayVideo));
+const defaultIndex = Math.max(
+  0,
+  playableVideos.findIndex((p) => p.id === 'through-your-eyes')
+);
+const featuredProject = playableVideos[defaultIndex];
 ---
 
 <section
@@ -19,20 +24,21 @@ const featuredProject = projectsData[1];
       </h2>
 
       <div class="flex flex-wrap divide-x divide-grid border border-grid" role="tablist" aria-label="Select gameplay video">
-        {projectsData.map((proj, idx) => (
+        {playableVideos.map((proj, idx) => (
           <button
             type="button"
             role="tab"
-            aria-selected={idx === 1 ? 'true' : 'false'}
+            aria-selected={idx === defaultIndex ? 'true' : 'false'}
             class:list={[
               'cursor-pointer bg-canvas px-4 py-2 font-mono text-[0.76rem] font-medium text-muted transition-[background-color,color] duration-150 ease-apple hover:text-ink',
               '[&.is-active]:bg-ink [&.is-active]:font-semibold [&.is-active]:text-black',
-              { 'is-active': idx === 1 },
+              { 'is-active': idx === defaultIndex },
             ]}
             data-gameplay-clip={proj.gameplayVideo}
             data-gameplay-poster={proj.mainImage}
             data-gameplay-name={proj.title}
             data-gameplay-cat={proj.category}
+            data-gameplay-stack={`${proj.engine} · ${proj.language}`}
           >
             <span>{proj.title}</span>
           </button>
@@ -59,7 +65,7 @@ const featuredProject = projectsData[1];
         <div class="flex items-center gap-3 font-mono text-[0.78rem] text-muted">
           <span class="h-2 w-2 bg-signal" aria-hidden="true"></span>
           <span>
-            IN-ENGINE CAPTURE // <strong class="text-ink" data-gameplay-bar-title>{featuredProject.title}</strong> (<span translate="no">Unity · C#</span>)
+            IN-ENGINE CAPTURE // <strong class="text-ink" data-gameplay-bar-title>{featuredProject.title}</strong> (<span translate="no" data-gameplay-bar-stack>{featuredProject.engine} · {featuredProject.language}</span>)
           </span>
         </div>
 

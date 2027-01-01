@@ -4,18 +4,16 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { projectsData as projects } from '../data/projects';
 
-const categoryFilters = [
-  { label: 'All Unity Builds', value: 'all' },
-  { label: 'Action & Narrative', value: 'Action & Narrative' },
-  { label: 'Flight & Combat', value: 'Flight & Combat' },
-  { label: 'AI & Machine Learning', value: 'AI & Machine Learning' },
-  { label: 'Arcade Systems', value: 'Arcade Systems' },
+const filters = [
+  { label: 'All Builds', value: 'all' },
+  { label: 'Unreal Engine', value: 'Unreal Engine' },
+  { label: 'Unity', value: 'Unity' },
 ];
 ---
 
 <BaseLayout
   title="Projects — Andres Pedroza"
-  description="Full gallery of Unity and C# games, gameplay prototypes, flight controllers, and AI systems built by Andres Pedroza."
+  description="Full gallery of Unreal Engine C++ and Unity C# games, internship work, gameplay prototypes, and AI systems built by Andres Pedroza."
 >
   <SiteHeader currentPage="projects" />
 
@@ -37,8 +35,8 @@ const categoryFilters = [
     <section class="bg-canvas pt-8 pb-[clamp(64px,7.5vw,108px)]" data-gallery-root aria-label="Projects gallery">
       <div class="mx-auto w-[min(calc(100%-32px),1240px)] sm:w-[min(calc(100%-48px),1240px)]">
         <div class="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-grid pb-6" data-reveal>
-          <div class="flex flex-wrap divide-x divide-grid border border-grid" role="toolbar" aria-label="Filter projects by category">
-            {categoryFilters.map((filter, idx) => (
+          <div class="flex flex-wrap divide-x divide-grid border border-grid" role="toolbar" aria-label="Filter projects">
+            {filters.map((filter, idx) => (
               <button
                 type="button"
                 class:list={[
@@ -55,7 +53,7 @@ const categoryFilters = [
           </div>
 
           <p class="font-mono text-[0.78rem] tabular-nums text-muted" aria-live="polite" data-gallery-count translate="no">
-            Showing {projects.length} of {projects.length} Unity C# builds
+            Showing {projects.length} of {projects.length} builds
           </p>
         </div>
 
@@ -65,14 +63,14 @@ const categoryFilters = [
               id={`project-${project.id}`}
               class="flex flex-col border border-grid bg-canvas transition-[border-color] duration-150 ease-apple hover:border-grid-strong [&[hidden]]:hidden"
               data-gallery-card
-              data-engine={project.filterGroup}
+              data-filters={`${project.engine}|${project.filterGroup}`}
             >
               <div class="grid grid-cols-1 items-stretch lg:grid-cols-[1.18fr_1fr]">
                 <div class="relative grid place-items-center overflow-hidden border-b border-grid bg-canvas lg:border-r lg:border-b-0">
                   <img
                     class="h-full w-full object-contain"
                     src={project.mainImage}
-                    alt={`${project.title} main build screenshot`}
+                    alt={`${project.title} main build visual`}
                     width="1280"
                     height="720"
                     loading="lazy"
@@ -138,14 +136,30 @@ const categoryFilters = [
                   <span class="block font-mono text-[0.68rem] tracking-[0.12em] text-muted uppercase">
                     GAMEPLAY CAPTURE
                   </span>
-                  <video
-                    class="aspect-video h-auto w-full border border-grid bg-canvas object-contain"
-                    src={project.gameplayVideo}
-                    poster={project.mainImage}
-                    controls
-                    preload="metadata"
-                    playsinline
-                  ></video>
+                  {project.gameplayVideo ? (
+                    <video
+                      class="aspect-video h-auto w-full border border-grid bg-canvas object-contain"
+                      src={project.gameplayVideo}
+                      poster={project.mainImage}
+                      controls
+                      preload="metadata"
+                      playsinline
+                    ></video>
+                  ) : (
+                    <div
+                      class="grid aspect-video w-full place-items-center border border-dashed border-grid-strong bg-canvas px-6 text-center"
+                      aria-label={`Gameplay video slot for ${project.title}`}
+                    >
+                      <div class="grid gap-2">
+                        <span class="font-mono text-[0.74rem] font-semibold tracking-[0.14em] text-signal uppercase">
+                          GAMEPLAY VIDEO SLOT // {project.title}
+                        </span>
+                        <p class="font-mono text-[0.78rem] text-muted">
+                          {project.videoPlaceholderNote ?? 'Gameplay recording coming soon'}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {project.secondaryImage && (

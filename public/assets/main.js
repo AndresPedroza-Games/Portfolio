@@ -383,6 +383,7 @@ if (gameplayStage) {
   const videoEl = gameplayStage.querySelector('[data-gameplay-video]');
   const clipButtons = [...(gameplaySection?.querySelectorAll('[data-gameplay-clip]') || [])];
   const barTitle = gameplayStage.querySelector('[data-gameplay-bar-title]');
+  const barStack = gameplayStage.querySelector('[data-gameplay-bar-stack]');
   let isPaused = prefersReducedMotion.matches;
 
   function applyGameplayState() {
@@ -411,6 +412,7 @@ if (gameplayStage) {
       const clipSrc = btn.getAttribute('data-gameplay-clip') || '';
       const posterSrc = btn.getAttribute('data-gameplay-poster') || '';
       const projName = btn.getAttribute('data-gameplay-name') || '';
+      const projStack = btn.getAttribute('data-gameplay-stack') || '';
 
       clipButtons.forEach((b) => {
         const active = b === btn;
@@ -419,6 +421,7 @@ if (gameplayStage) {
       });
 
       if (barTitle && projName) barTitle.textContent = projName;
+      if (barStack && projStack) barStack.textContent = projStack;
 
       if (videoEl instanceof HTMLVideoElement && clipSrc) {
         videoEl.src = clipSrc;
@@ -449,24 +452,24 @@ if (galleryRoot) {
   const countLabel = galleryRoot.querySelector('[data-gallery-count]');
   const totalCount = cards.length;
 
-  function applyGalleryFilter(engineValue) {
+  function applyGalleryFilter(filterValue) {
     let visibleCount = 0;
 
     cards.forEach((card) => {
-      const cardEngine = card.getAttribute('data-engine');
-      const matches = engineValue === 'all' || cardEngine === engineValue;
+      const filtersAttr = (card.getAttribute('data-filters') || card.getAttribute('data-engine') || '').split('|');
+      const matches = filterValue === 'all' || filtersAttr.includes(filterValue);
       card.hidden = !matches;
       if (matches) visibleCount += 1;
     });
 
     filterButtons.forEach((btn) => {
-      const isSelected = btn.getAttribute('data-gallery-filter') === engineValue;
+      const isSelected = btn.getAttribute('data-gallery-filter') === filterValue;
       btn.classList.toggle('is-active', isSelected);
       btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
     });
 
     if (countLabel) {
-      countLabel.textContent = `Showing ${visibleCount} of ${totalCount} Unity C# builds`;
+      countLabel.textContent = `Showing ${visibleCount} of ${totalCount} builds`;
     }
   }
 
